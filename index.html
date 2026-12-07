@@ -2,31 +2,46 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<title>KAIBA BIO-STUDIO PRO v4.6+</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAIBA BIO-STUDIO PRO v4.7 ULTIMATE — Sync V46+ Engine</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
 body{background:#090d16;color:#e2e8f0;display:flex;flex-direction:column;height:100vh;overflow:hidden;font-size:12px}
 header{background:#0f172a;padding:6px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;gap:5px;flex-wrap:wrap}
-.logo{font-weight:900;color:#38bdf8;font-size:14px}
+.logo{font-weight:900;color:#38bdf8;font-size:14px;display:flex;align-items:center;gap:6px}
+.logo span{color:#facc15;font-size:10px;border:1px solid #facc15;padding:1px 5px;border-radius:4px}
 .btn{background:#1e293b;color:#f8fafc;border:1px solid #334155;padding:5px 8px;border-radius:4px;cursor:pointer;font-weight:600;font-size:11px;transition:.15s}
-.btn:hover{filter:brightness(1.2)}.b-blue{background:#0284c7;border-color:#0369a1}.b-green{background:#059669;border-color:#047857}
-.b-red{background:#dc2626;border-color:#b91c1c}.b-gold{background:#d97706;border-color:#b45309}.b-purp{background:#7c3aed;border-color:#6d28d9}.b-teal{background:#0d9488;border-color:#0f766e}
-main{display:grid;grid-template-columns:255px 1fr 265px;flex:1;overflow:hidden}
+.btn:hover:not(:disabled){filter:brightness(1.2)}
+.b-blue{background:#0284c7;border-color:#0369a1}
+.b-green{background:#059669;border-color:#047857}
+.b-red{background:#dc2626;border-color:#b91c1c}
+.b-gold{background:#d97706;border-color:#b45309}
+.b-purp{background:#7c3aed;border-color:#6d28d9}
+.b-teal{background:#0d9488;border-color:#0f766e}
+.btn:disabled,.locked-btn{opacity:.35!important;cursor:not-allowed!important;background:#0f172a!important;color:#64748b!important;border-color:#334155!important}
+.view-nav{display:flex;gap:4px;background:#090d16;padding:3px;border-radius:6px;border:1px solid #1e293b}
+.v-tab{background:transparent;color:#94a3b8;border:none;padding:4px 9px;border-radius:4px;cursor:pointer;font-weight:700;font-size:11px;transition:.15s}
+.v-tab:hover{color:#fff;background:#1e293b}
+.v-tab.active{background:#0284c7;color:#fff;box-shadow:0 0 8px rgba(2,132,199,0.5)}
+.view-wrap{display:none;flex:1;overflow:hidden}
+.view-wrap.active{display:flex;flex-direction:column}
+#viewDuel.active{display:grid;grid-template-columns:260px 1fr 270px}
 aside{background:#0d1322;border-right:1px solid #1e293b;display:flex;flex-direction:column;overflow:hidden}
 aside.right{border-right:none;border-left:1px solid #1e293b}
 .p-hdr{background:#131c31;padding:6px 8px;font-weight:700;color:#38bdf8;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center}
 #libList{flex:1;overflow-y:auto;padding:6px;display:flex;flex-direction:column;gap:5px}
 .lib-it{background:#151f36;border:1px solid #263554;padding:5px;border-radius:4px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
 .lib-it:hover{border-color:#38bdf8}
-#insp{height:205px;background:#0b101d;border-top:1px solid #1e293b;padding:8px;overflow-y:auto}
+#insp{height:195px;background:#0b101d;border-top:1px solid #1e293b;padding:8px;overflow-y:auto}
 #center{display:flex;flex-direction:column;justify-content:space-between;padding:8px;background:radial-gradient(circle,#131e36,#070b14);overflow:hidden;position:relative}
 .t-bar{display:flex;justify-content:space-between;align-items:center;background:#0f172acc;padding:5px 12px;border-radius:6px;border:1px solid #1e293b;gap:8px;flex-wrap:wrap}
-.f-grid{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;flex:1}
+.env-alert{background:linear-gradient(90deg,#450a0a,#1e1b4b);border:1px solid #f43f5e;padding:4px 10px;border-radius:5px;font-size:11px;color:#ffe4e6;display:none;text-align:center}
+.f-grid{display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;flex:1}
 .f-row,.row{display:flex;align-items:center;justify-content:center;gap:6px}
-.slot{width:64px;height:82px;border:1px dashed #334155;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#090d1699;cursor:pointer;font-size:10px;color:#64748b;text-align:center;position:relative}
-.z-box{width:66px;height:82px;border:1.5px solid #475569;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0f172acc;cursor:pointer;font-size:10px;font-weight:700;text-align:center;padding:2px}
+.slot{width:64px;height:80px;border:1px dashed #334155;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#090d1699;cursor:pointer;font-size:10px;color:#64748b;text-align:center;position:relative}
+.z-box{width:66px;height:80px;border:1.5px solid #475569;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0f172acc;cursor:pointer;font-size:10px;font-weight:700;text-align:center;padding:2px}
 .z-gy{border-color:#ef4444;color:#fca5a5}.z-env{border-color:#06b6d4;color:#67e8f9}.z-dk{border-color:#3b82f6;color:#93c5fd}
-.card{width:62px;height:80px;border-radius:4px;padding:3px;display:flex;flex-direction:column;justify-content:space-between;font-size:9px;font-weight:700;border:1.5px solid #64748b;user-select:none;text-align:center;overflow:hidden;position:relative}
+.card{width:62px;height:78px;border-radius:4px;padding:3px;display:flex;flex-direction:column;justify-content:space-between;font-size:9px;font-weight:700;border:1.5px solid #64748b;user-select:none;text-align:center;overflow:hidden;position:relative}
 .MON,.BOSS{background:#451a03;border-color:#d97706}.FLIP{background:#4c0519;border-color:#e11d48}.LINK{background:#172554;border-color:#3b82f6}
 .SPELL,.EQUIP{background:#022c22;border-color:#10b981}.TRAP{background:#3b0764;border-color:#a855f7}.ENV{background:#083344;border-color:#06b6d4}
 .sel{outline:2.5px solid #facc15;transform:translateY(-6px)}.def{transform:rotate(90deg)}.fd{background:#1e293b!important;color:transparent!important;border-color:#475569}
@@ -34,8 +49,9 @@ aside.right{border-right:none;border-left:1px solid #1e293b}
 .m-tag{position:absolute;top:1px;right:1px;background:#ea580c;color:#fff;font-size:8px;padding:0 3px;border-radius:2px}
 .p-tag{position:absolute;top:1px;left:1px;background:#7c3aed;color:#fff;font-size:8px;padding:0 3px;border-radius:2px}
 #log{text-align:center;color:#38bdf8;font-weight:600;padding:4px 8px;background:#0f172ae6;border-radius:4px;font-size:11.5px;border:1px solid #1e293b;width:100%}
-#hand{display:flex;justify-content:center;gap:5px;min-height:86px;padding:4px;background:#0d1322cc;border:1px solid #1e293b;border-radius:6px;overflow-x:auto}
-#actBar{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;padding-top:4px}
+#hand{display:flex;justify-content:center;gap:5px;min-height:84px;padding:4px;background:#0d1322cc;border:1px solid #1e293b;border-radius:6px;overflow-x:auto}
+#actBar{display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap;padding-top:4px}
+.draw-box{display:inline-flex;align-items:center;gap:3px;background:#0f172a;border:1px solid #38bdf8;padding:2px 5px;border-radius:4px}
 .tabs{display:flex;border-bottom:1px solid #1e293b}.tab{flex:1;padding:6px 2px;text-align:center;cursor:pointer;background:#0d1322;font-weight:700;color:#94a3b8;font-size:10.5px}
 .tab.active{background:#1e293b;color:#38bdf8;border-bottom:2px solid #38bdf8}
 #rBody{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px}
@@ -44,28 +60,49 @@ aside.right{border-right:none;border-left:1px solid #1e293b}
 input,select,textarea{background:#090d16;color:#fff;border:1px solid #334155;padding:5px;border-radius:4px;font-size:11.5px}
 .lbl{font-size:10.5px;color:#94a3b8;display:block;margin-bottom:2px;font-weight:600}
 #endBanner{display:none;position:absolute;inset:0;background:#050811eb;z-index:50;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.sub-page{padding:14px;overflow-y:auto;flex:1;max-width:1400px;width:100%;margin:0 auto}
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px}
+.stage-box{background:#131c31;border:1px solid #334155;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:7px}
+.stage-box.locked{opacity:.45;filter:grayscale(0.8)}
+.stage-box.cleared{border-color:#10b981}
+.pro-lock-banner{background:#450a0a;border-bottom:1px solid #ef4444;color:#fca5a5;font-size:10.5px;padding:4px 8px;text-align:center;font-weight:700;display:none}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">🧬 KAIBA BIO-STUDIO PRO v4.6+</div>
-  <div style="display:flex;gap:4px;flex-wrap:wrap">
+  <div class="logo">🧬 KAIBA BIO-STUDIO PRO <span>v4.7 + V46 ENGINE</span></div>
+  <div class="view-nav">
+    <button class="v-tab active" id="vt-duel" onclick="switchMainView('duel')">⚔️ Sàn Đấu</button>
+    <button class="v-tab" id="vt-briefcase" onclick="switchMainView('briefcase')">💼 3 Vali Bài (40/60/80)</button>
+    <button class="v-tab" id="vt-campaign" onclick="switchMainView('campaign')">🫀 Campaign Cơ Quan</button>
+    <button class="v-tab" id="vt-story" onclick="switchMainView('story')">☣️ Story Đại Dịch</button>
+  </div>
+  <div id="headerTools" style="display:flex;gap:4px;flex-wrap:wrap;align-items:center">
+    <select id="activeBcSel" onchange="selectBattleBriefcase(this.value)" title="Chọn Vali xuất trận" style="border-color:#38bdf8;font-weight:700"></select>
     <button class="btn b-blue" onclick="openCardForm(null)">+ Tạo Thẻ</button>
     <button class="btn b-purp" onclick="openRecModal()">+ Công Thức &amp; Win</button>
     <button class="btn b-teal" onclick="openPassiveModal()">⚡ Nội Tại &amp; Link</button>
     <button class="btn b-gold" onclick="openModal('ruleModal')">⚙️ Luật &amp; AI</button>
     <button class="btn" onclick="openModal('bgModal')">🖼️ Nền</button>
-    <button class="btn" onclick="openModal('saveModal')">💾 Sao Lưu / Nhập</button>
+    <button class="btn" onclick="openModal('saveModal')">💾 Sao Lưu</button>
     <button class="btn b-green" onclick="startDuel('FREE')">⚔️ Đấu Tự Do</button>
-    <button class="btn b-red" onclick="startDuel('PRO')">🏆 Đấu AI Pro</button>
+    <button class="btn b-red" onclick="startDuel('PRO')">🏆 Đấu Chuyên Nghiệp</button>
   </div>
 </header>
-<main>
+<main id="viewDuel" class="view-wrap active">
   <aside>
-    <div class="p-hdr"><span>📚 THƯ VIỆN (<span id="libCnt">0</span>)</span><button class="btn b-blue" onclick="drawCard()">Rút 1 Lá</button></div>
+    <div class="p-hdr">
+      <span>📚 THƯ VIỆN (<span id="libCnt">0</span>)</span>
+      <span id="modeBadge" style="font-size:10px;color:#facc15">CHƯA ĐẤU</span>
+    </div>
+    <div id="proLibLockMsg" class="pro-lock-banner">🔒 LUẬT CHUYÊN NGHIỆP: Khóa lấy bài từ Thư viện!</div>
     <div style="padding:5px;display:flex;gap:4px;border-bottom:1px solid #1e293b">
       <input id="qSearch" placeholder="Tìm tên/mã/hệ..." style="flex:1" oninput="rLib()">
-      <select id="qType" onchange="rLib()"><option value="ALL">Tất cả</option><option value="MON">MON</option><option value="FLIP">FLIP</option><option value="LINK">LINK</option><option value="BOSS">BOSS</option><option value="EQUIP">EQUIP</option><option value="SPELL">SPELL</option><option value="TRAP">TRAP</option><option value="ENV">ENV</option></select>
+      <select id="qType" onchange="rLib()">
+        <option value="ALL">Tất cả</option><option value="MON">MON</option><option value="FLIP">FLIP</option>
+        <option value="LINK">LINK</option><option value="BOSS">BOSS</option><option value="EQUIP">EQUIP</option>
+        <option value="SPELL">SPELL</option><option value="TRAP">TRAP</option><option value="ENV">ENV</option>
+      </select>
     </div>
     <div id="libList"></div>
     <div id="insp">👈 Bấm vào thẻ bất kỳ để xem chỉ số &amp; hiệu ứng...</div>
@@ -77,15 +114,16 @@ input,select,textarea{background:#090d16;color:#fff;border:1px solid #334155;pad
       <div id="ebSub" style="color:#cbd5e1;font-size:13.5px;margin-bottom:16px"></div>
       <div style="display:flex;gap:8px">
         <button class="btn b-green" onclick="$('endBanner').style.display='none';startDuel('FREE')">⚔️ Đấu Tự Do</button>
-        <button class="btn b-red" onclick="$('endBanner').style.display='none';startDuel('PRO')">🏆 Đấu AI Pro</button>
+        <button class="btn b-red" onclick="$('endBanner').style.display='none';startDuel('PRO')">🏆 Đấu Chuyên Nghiệp</button>
         <button class="btn" onclick="$('endBanner').style.display='none'">Đóng</button>
       </div>
     </div>
     <div class="t-bar">
-      <div>🤖 AI LP: <b id="aiLp" style="color:#f87171">8000</b></div>
+      <div>🤖 <span id="aiNameLbl">AI</span> LP: <b id="aiLp" style="color:#f87171">8000</b></div>
       <div style="color:#facc15;font-weight:700">🌐 Môi trường: <span id="envName">CHƯA KÍCH HOẠT</span> <span id="timerTag" style="color:#fb923c;margin-left:6px"></span></div>
       <div>🧑 BẠN LP: <b id="pLp" style="color:#4ade80">8000</b> <span id="winLpTag" style="font-size:10px;color:#38bdf8"></span></div>
     </div>
+    <div id="envAlertBar" class="env-alert"></div>
     <div class="f-grid">
       <div class="f-row">
         <div class="z-box z-gy" onclick="viewGy('AI')">🪦 MỘ AI<br><b id="aiGyCnt" style="font-size:13px">0</b></div>
@@ -97,14 +135,14 @@ input,select,textarea{background:#090d16;color:#fff;border:1px solid #334155;pad
         <div class="row" id="aiMonRow"></div>
         <div class="z-box z-env">🌐 SÂN<br>AI</div>
       </div>
-      <div id="log">💡 Bấm vào quái trên sân để Đánh dấu 🎯, hoặc chọn bài trên tay để Triệu hồi / Trang bị / Link!</div>
+      <div id="log">💡 Chọn [🏆 Đấu Chuyên Nghiệp] để rút ngẫu nhiên từ Vali (khóa Thư viện), hoặc [⚔️ Đấu Tự Do]!</div>
       <div class="f-row">
         <div class="z-box z-env" onclick="inspectEnv()">🌐 MÔI TRƯỜNG<br><span id="pEnvShort" style="font-size:9px;color:#fff">Trống</span></div>
         <div class="row" id="pMonRow"></div>
         <div class="z-box" style="border-color:#8b5cf6;color:#c4b5fd" onclick="viewExtra('P')">🔗 EXTRA<br>BẠN</div>
       </div>
       <div class="f-row">
-        <div class="z-box z-dk" onclick="drawCard()">🃏 RÚT BÀI<br>(Click)</div>
+        <div class="z-box z-dk" onclick="drawMultiRandom()">🃏 VALI/DECK<br><b id="deckRemCnt" style="font-size:12px">∞</b></div>
         <div class="row" id="pStRow"></div>
         <div class="z-box z-gy" onclick="viewGy('P')">🪦 MỘ BẠN<br><b id="pGyCnt" style="font-size:13px">0</b></div>
       </div>
@@ -112,6 +150,10 @@ input,select,textarea{background:#090d16;color:#fff;border:1px solid #334155;pad
     <div>
       <div id="hand"></div>
       <div id="actBar">
+        <div class="draw-box">
+          <input id="drawXInput" type="number" min="1" max="20" value="1" style="width:42px;padding:3px;text-align:center;font-weight:700;color:#facc15" title="Số lá muốn rút ngẫu nhiên">
+          <button class="btn b-blue" onclick="drawMultiRandom()">🃏 Rút X Lá Random</button>
+        </div>
         <button class="btn b-red" onclick="doFuse()">🧬 Dung Hợp</button>
         <button class="btn b-purp" onclick="doLink()">🔗 Triệu Hồi Link</button>
         <button class="btn b-gold" onclick="doNormal('ATK')">⚔️ Thú Ngửa</button>
@@ -135,9 +177,71 @@ input,select,textarea{background:#090d16;color:#fff;border:1px solid #334155;pad
     <div id="rBody"></div>
   </aside>
 </main>
+
+<!-- VIEW 2: HỆ THỐNG 3 VALI BÀI (40 / 60 / 80 LÁ) -->
+<section id="viewBriefcase" class="view-wrap">
+  <div class="sub-page">
+    <div style="background:#131c31;border:1px solid #334155;padding:12px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn b-blue" id="bcBtn0" onclick="switchEditorBc(0)">💼 Vali 1 (40 lá)</button>
+        <button class="btn" id="bcBtn1" onclick="switchEditorBc(1)">💼 Vali 2 (60 lá)</button>
+        <button class="btn" id="bcBtn2" onclick="switchEditorBc(2)">💼 Vali 3 (80 lá)</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span style="color:#facc15;font-weight:700">Tên Vali:</span>
+        <input id="bcNameInp" onchange="renameCurrentBc(this.value)" style="width:190px;font-weight:700">
+        <span>Sức chứa: <b id="bcCapLbl" style="color:#38bdf8">0 / 40</b></span>
+        <button class="btn b-gold" onclick="setEditorBcAsActive()">⚔️ Chọn Xuất Trận</button>
+        <button class="btn b-green" onclick="autoFillCurrentBc()">⚡ Tự Lấp Đầy</button>
+        <button class="btn b-red" onclick="clearCurrentBc()">🗑️ Làm Rỗng</button>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+      <div style="background:#0d1322;border:1px solid #1e293b;border-radius:8px;padding:10px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <b style="color:#38bdf8">📚 KHO THƯ VIỆN THẺ (Bấm + Thêm vào Vali)</b>
+          <input id="bcLibFilter" placeholder="Lọc thẻ..." oninput="renderBcEditor()" style="width:140px">
+        </div>
+        <div id="bcPoolList" style="max-height:58vh;overflow-y:auto;display:flex;flex-direction:column;gap:5px"></div>
+      </div>
+      <div style="background:#0d1322;border:1px solid #1e293b;border-radius:8px;padding:10px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <b style="color:#4ade80">🎒 THẺ TRONG VALI HIỆN TẠI (Bấm - Bớt)</b>
+          <span id="bcHintLbl" style="color:#94a3b8;font-size:11px">Sẵn sàng</span>
+        </div>
+        <div id="bcDeckList" style="max-height:58vh;overflow-y:auto;display:flex;flex-direction:column;gap:5px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW 3: CAMPAIGN CƠ QUAN -->
+<section id="viewCampaign" class="view-wrap">
+  <div class="sub-page">
+    <div style="background:#131c31;border:1px solid #334155;padding:12px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <div>
+        <h3 style="color:#38bdf8">🫀 CAMPAIGN: HÀNH TRÌNH CHINH PHẠT 5 HỆ CƠ QUAN</h3>
+        <p style="color:#94a3b8;margin-top:3px">Tự động áp dụng <b>Luật Đấu Chuyên Nghiệp</b> (rút ngẫu nhiên từ Vali xuất trận, khóa lấy bài Thư viện) kèm Boss và hiệu ứng môi trường từng cơ quan.</p>
+      </div>
+      <button class="btn b-red" onclick="resetCampaignData()">🔄 Đặt Lại Tiến Độ</button>
+    </div>
+    <div id="campaignCardsGrid" class="grid-cards"></div>
+  </div>
+</section>
+
+<!-- VIEW 4: STORY ĐẠI DỊCH LỊCH SỬ -->
+<section id="viewStory" class="view-wrap">
+  <div class="sub-page">
+    <div style="background:#131c31;border:1px solid #334155;padding:12px;border-radius:8px">
+      <h3 style="color:#facc15">☣️ STORY MODE: ĐỐI ĐẦU CÁC ĐẠI DỊCH KINH ĐIỂN TRONG LỊCH SỬ</h3>
+      <p style="color:#94a3b8;margin-top:3px">Mỗi chương tái hiện đại dịch lịch sử với hiệu ứng môi trường khắc nghiệt cuối mỗi lượt và luật Đấu Chuyên Nghiệp.</p>
+    </div>
+    <div id="storyCardsGrid" class="grid-cards"></div>
+  </div>
+</section>
+
 <div id="mBg" onclick="if(event.target===this)closeModal()"><div class="modal" id="mBox"></div></div>
 <datalist id="dlCards"></datalist>
-
 
 <script>
 const $=id=>document.getElementById(id);
@@ -164,7 +268,13 @@ const DEF_PASSIVES=[
 ];
 
 let cards=[],recs=[],wins=[],passives=[];
-let rules={lp:8000,winLp:0,ai:'HARD',startHand:5,maxDraw:1,maxSummon:1,maxFuse:1,maxHand:7,allowDiscard:true,turnTime:0,noLimit:false};
+let rules={lp:8000,winLp:0,ai:'HARD',startHand:5,maxDraw:1,maxSummon:1,maxFuse:1,maxHand:7,allowDiscard:true,turnTime:0,noLimit:false,proNoLib:true};
+let briefcases=[
+  {name:'Vali 1: Chuẩn Chiến Thuật',capacity:40,cards:[]},
+  {name:'Vali 2: Mở Rộng Sinh Học',capacity:60,cards:[]},
+  {name:'Vali 3: Đại Chiến Toàn Diện',capacity:80,cards:[]}
+];
+let activeBcIdx=0,editorBcIdx=0,unlockedStage=0,clearedStories=[];
 const normRec=r=>({type:r.type||'FUSE',mode:r.mode||'HAND',tag:r.tag||'Combo',reqSys:r.reqSys||'ALL',reqCnt:+r.reqCnt||2,reqLv:+r.reqLv||0,herdEff:r.herdEff||'NONE',herdVal:+r.herdVal||0,mats:Array.isArray(r.mats)?r.mats:[r.a,r.b,r.c].filter(Boolean),res:r.res});
 const normWin=w=>Array.isArray(w.pieces)?{name:w.name,zone:w.zone||'FIELD',pieces:w.pieces.filter(Boolean)}:{name:w.name,zone:w.zone||'FIELD',pieces:[w.a,w.b,w.c,w.d,w.e].filter(Boolean)};
 const normPas=p=>({name:p.name||'Nội tại',type:p.type||'RESONANCE',src:p.src||'',linkWith:p.linkWith||'',cond:p.cond||'SAME_FIELD',eff:p.eff||'BUFF_ATK',val:+p.val||0,resCard:p.resCard||''});
@@ -176,33 +286,220 @@ function loadData(){
     wins=(JSON.parse(localStorage.getItem('kbs45_wins'))||DEF_WINS).map(normWin);
     passives=(JSON.parse(localStorage.getItem('kbs45_passives'))||DEF_PASSIVES).map(normPas);
     const r=JSON.parse(localStorage.getItem('kbs45_rules'));if(r)rules={...rules,...r};
-  }catch(e){cards=JSON.parse(JSON.stringify(DEF_CARDS));recs=DEF_RECS.map(normRec);wins=DEF_WINS.map(normWin);passives=DEF_PASSIVES.map(normPas);}
+    const bc=JSON.parse(localStorage.getItem('kbs47_briefcases'));
+    if(Array.isArray(bc)&&bc.length===3)briefcases=bc;
+    activeBcIdx=+localStorage.getItem('kbs47_activeBc')||0;
+    unlockedStage=+localStorage.getItem('kbs47_unlockedStage')||0;
+    clearedStories=JSON.parse(localStorage.getItem('kbs47_clearedStories'))||[];
+  }catch(e){
+    cards=JSON.parse(JSON.stringify(DEF_CARDS));recs=DEF_RECS.map(normRec);wins=DEF_WINS.map(normWin);passives=DEF_PASSIVES.map(normPas);
+  }
+  if(!briefcases[0].cards.length&&cards.length){
+    const basePool=cards.filter(c=>!recs.some(r=>r.res===c.name));
+    const pool=basePool.length?basePool:cards;
+    for(let i=0;i<briefcases[0].capacity;i++)briefcases[0].cards.push({...pool[i%pool.length]});
+    saveData();
+  }
 }
+
 function saveData(){
   localStorage.setItem('kbs45_cards',JSON.stringify(cards));
   localStorage.setItem('kbs45_recs',JSON.stringify(recs));
   localStorage.setItem('kbs45_wins',JSON.stringify(wins));
   localStorage.setItem('kbs45_passives',JSON.stringify(passives));
   localStorage.setItem('kbs45_rules',JSON.stringify(rules));
+  localStorage.setItem('kbs47_briefcases',JSON.stringify(briefcases));
+  localStorage.setItem('kbs47_activeBc',String(activeBcIdx));
+  localStorage.setItem('kbs47_unlockedStage',String(unlockedStage));
+  localStorage.setItem('kbs47_clearedStories',JSON.stringify(clearedStories));
 }
 loadData();
-let mode='NONE',pLp=8000,aiLp=8000,turn=1,rightTab='REC',drawnTurn=0,summonTurn=0,fuseTurn=0;
+
+function switchMainView(v){
+  ['duel','briefcase','campaign','story'].forEach(k=>{
+    const el=$('view'+k[0].toUpperCase()+k.slice(1));
+    const btn=$('vt-'+k);
+    if(el)el.classList.toggle('active',k===v);
+    if(btn)btn.classList.toggle('active',k===v);
+  });
+  if(v==='briefcase')renderBcEditor();
+  if(v==='campaign'||v==='story')renderCampAndStory();
+}
+function syncBcSelect(){
+  const sel=$('activeBcSel');if(!sel)return;
+  sel.innerHTML=briefcases.map((b,i)=>`<option value="${i}" ${i===activeBcIdx?'selected':''}>💼 ${b.name} (${b.cards.length}/${b.capacity})</option>`).join('');
+}
+function selectBattleBriefcase(idx){
+  activeBcIdx=+idx||0;saveData();
+  addLog(`💼 Đã chọn xuất trận: [${briefcases[activeBcIdx].name}] (${briefcases[activeBcIdx].cards.length} lá).`);
+}
+function switchEditorBc(idx){
+  editorBcIdx=+idx||0;
+  [0,1,2].forEach(i=>$('bcBtn'+i).className=i===editorBcIdx?'btn b-blue':'btn');
+  renderBcEditor();
+}
+function renameCurrentBc(val){
+  const n=val.trim();if(!n)return;
+  briefcases[editorBcIdx].name=n;saveData();syncBcSelect();
+}
+function setEditorBcAsActive(){
+  activeBcIdx=editorBcIdx;saveData();syncBcSelect();
+  alert(`✅ Đã chọn "${briefcases[activeBcIdx].name}" làm Vali xuất trận!`);
+}
+function addCardToBc(cardId){
+  const bc=briefcases[editorBcIdx];
+  if(bc.cards.length>=bc.capacity)return alert(`⚠️ Vali đã đầy tối đa ${bc.capacity} lá!`);
+  const c=cards.find(x=>x.id===cardId);if(!c)return;
+  bc.cards.push({...c});saveData();syncBcSelect();renderBcEditor();
+}
+function removeCardFromBc(idx){
+  briefcases[editorBcIdx].cards.splice(idx,1);
+  saveData();syncBcSelect();renderBcEditor();
+}
+function autoFillCurrentBc(){
+  const bc=briefcases[editorBcIdx];
+  const basePool=cards.filter(c=>!recs.some(r=>r.res===c.name));
+  const pool=basePool.length?basePool:cards;
+  if(!pool.length)return;
+  let i=0;
+  while(bc.cards.length<bc.capacity){bc.cards.push({...pool[i%pool.length]});i++;}
+  saveData();syncBcSelect();renderBcEditor();
+}
+function clearCurrentBc(){
+  briefcases[editorBcIdx].cards=[];
+  saveData();syncBcSelect();renderBcEditor();
+}
+function renderBcEditor(){
+  const bc=briefcases[editorBcIdx];
+  $('bcNameInp').value=bc.name;
+  $('bcCapLbl').innerText=`${bc.cards.length} / ${bc.capacity}`;
+  $('bcHintLbl').innerText=bc.cards.length>0?`Đang có ${bc.cards.length} lá`:'⚠️ Vali trống';
+  const kw=($('bcLibFilter').value||'').toLowerCase();
+  const list=cards.filter(c=>c.name.toLowerCase().includes(kw)||(c.sys||'').toLowerCase().includes(kw));
+  $('bcPoolList').innerHTML=list.map(c=>`
+    <div class="lib-it">
+      <div><b>${c.name}</b> <span style="color:#38bdf8;font-size:10px">[${c.sys}] ${c.kind}</span><div style="font-size:10px;color:#94a3b8">ATK:${c.atk} / DEF:${c.def}</div></div>
+      <button class="btn b-green" onclick="addCardToBc(${c.id})" ${bc.cards.length>=bc.capacity?'disabled':''}>+ Thêm</button>
+    </div>`).join('');
+  $('bcDeckList').innerHTML=bc.cards.map((c,i)=>`
+    <div class="lib-it">
+      <div><span style="color:#38bdf8">#${i+1}</span> <b>${c.name}</b> <span style="font-size:10px;color:#94a3b8">(${c.atk}/${c.def})</span></div>
+      <button class="btn b-red" onclick="removeCardFromBc(${i})">- Bớt</button>
+    </div>`).join('');
+}
+const CAMPAIGN_DATA=[
+  {id:0,organ:'1. Da & Niêm Mạc (Tuyến Đầu)',boss:'🦠 Tụ Cầu Vàng (Staphylococcus)',lp:6000,env:'Vết Thương Hở Biểu Mô: Vi khuẩn tấn công nhanh hàng rào vật lý.',pool:[
+    {id:901,name:'TỤ CẦU KHUẨN VÀNG',sys:'VI KHUẨN',kind:'MON',lv:4,atk:1400,def:1200,eff:'NONE',effVal:0,desc:'Gây mưng mủ mô mềm.'},
+    {id:902,name:'LIÊN CẦU KHUẨN NHÓM A',sys:'VI KHUẨN',kind:'MON',lv:4,atk:1650,def:1100,eff:'NONE',effVal:0,desc:'Tiết độc tố phá hủy biểu mô.'}
+  ]},
+  {id:1,organ:'2. Hệ Hô Hấp & Phế Nang',boss:'🦠 Phế Cầu & Virus RSV',lp:7500,env:'Viêm Phế Nang Cấp: Cuối mỗi lượt bạn mất 250 LP do thiếu oxy nếu sân có dưới 2 quái.',pool:[
+    {id:903,name:'VI KHUẨN PHẾ CẦU',sys:'VI KHUẨN',kind:'MON',lv:5,atk:1850,def:1400,eff:'NONE',effVal:0,desc:'Gây tràn dịch phế nang.'},
+    {id:904,name:'VIRUS HỢP BÀO RSV',sys:'VIRUS',kind:'MON',lv:5,atk:2000,def:1300,eff:'NONE',effVal:0,desc:'Làm hợp bào hóa niêm mạc phổi.'}
+  ]},
+  {id:2,organ:'3. Hệ Tiêu Hóa & Vi Hệ Ruột',boss:'🦠 Độc Tố Tả & Thương Hàn',lp:9000,env:'Mất Nước Điện Giải: Cuối mỗi lượt bạn mất 350 LP.',pool:[
+    {id:905,name:'TRỰC KHUẨN THƯƠNG HÀN',sys:'VI KHUẨN',kind:'MON',lv:6,atk:2100,def:1600,eff:'NONE',effVal:0,desc:'Xâm nhập mảng Peyer ruột non.'},
+    {id:906,name:'PHẨY KHUẨN TẢ VIBRIO',sys:'VI KHUẨN',kind:'MON',lv:6,atk:2250,def:1200,eff:'NONE',effVal:0,desc:'Gây mất nước cấp tính.'}
+  ]},
+  {id:3,organ:'4. Hệ Tuần Hoàn & Dòng Máu',boss:'🦠 Nhiễm Khuẩn Huyết & Sốt Xuất Huyết',lp:10500,env:'Sốc Nhiễm Trùng: Quái AI được +300 ATK khi xuất hiện trên sân.',pool:[
+    {id:907,name:'VIRUS DENGUE HUYẾT THANH',sys:'VIRUS',kind:'MON',lv:7,atk:2400,def:1700,eff:'NONE',effVal:0,desc:'Gây xuất huyết nội và giảm tiểu cầu.'},
+    {id:908,name:'KÝ SINH TRÙNG SỐT RÉT',sys:'KÝ SINH TRÙNG',kind:'MON',lv:7,atk:2500,def:1800,eff:'NONE',effVal:0,desc:'Phá vỡ hàng loạt hồng cầu.'}
+  ]},
+  {id:4,organ:'5. Hệ Thần Kinh Trung Ương (Não Bộ)',boss:'🦠 Não Mô Cầu & Virus Dại',lp:12000,env:'Vượt Hàng Rào Máu Não: Boss sở hữu chỉ số hủy diệt cực đại!',pool:[
+    {id:909,name:'NÃO MÔ CẦU KHUẨN',sys:'VI KHUẨN',kind:'BOSS',lv:8,atk:2700,def:2000,eff:'NONE',effVal:0,desc:'Tấn công trực diện màng não tủy.'},
+    {id:910,name:'VIRUS DẠI THẦN KINH',sys:'VIRUS',kind:'BOSS',lv:8,atk:2900,def:1900,eff:'NONE',effVal:0,desc:'Di chuyển dọc sợi trục thần kinh.'}
+  ]}
+];
+
+const STORY_DATA=[
+  {id:'st_plague',title:'Chương 1: Cái Chết Đen (1347)',boss:'☣️ Yersinia pestis (Dịch Hạch)',lp:9500,env:'Đại Dịch Hạch: Cuối mỗi lượt bạn chịu 400 sát thương độc tố hạch.',pool:[
+    {id:921,name:'YERSINIA PESTIS THỂ HẠCH',sys:'VI KHUẨN',kind:'MON',lv:6,atk:2200,def:1600,eff:'NONE',effVal:0,desc:'Sưng hạch bạch huyết.'},
+    {id:922,name:'DỊCH HẠCH THỂ PHỔI',sys:'VI KHUẨN',kind:'BOSS',lv:7,atk:2500,def:1500,eff:'NONE',effVal:0,desc:'Lây lan cực nhanh qua hô hấp.'}
+  ]},
+  {id:'st_flu1918',title:'Chương 2: Cúm Tây Ban Nha (1918)',boss:'☣️ Chủng Cúm A/H1N1 Đại Dịch',lp:10500,env:'Bão Cytokine: Cuối mỗi lượt CẢ HAI BÊN đều mất 350 LP.',pool:[
+    {id:923,name:'H1N1 ĐỘT BIẾN KHÁNG NGUYÊN',sys:'VIRUS',kind:'MON',lv:7,atk:2350,def:1700,eff:'NONE',effVal:0,desc:'Kích hoạt bão cytokine.'},
+    {id:924,name:'VI KHUẨN BỘI NHIỄM PHỔI',sys:'VI KHUẨN',kind:'MON',lv:6,atk:2250,def:1800,eff:'NONE',effVal:0,desc:'Tấn công cơ hội khi phổi tổn thương.'}
+  ]},
+  {id:'st_smallpox',title:'Chương 3: Đậu Mùa Toàn Cầu',boss:'☣️ Variola Major — Sát Thủ Đậu Mùa',lp:11500,env:'Xuất Huyết Toàn Thân: Cuối lượt bạn mất 450 LP nếu không có quái MIỄN DỊCH trên sân.',pool:[
+    {id:925,name:'VARIOLA MAJOR ĐỘC LỰC CAO',sys:'VIRUS',kind:'BOSS',lv:7,atk:2550,def:1900,eff:'NONE',effVal:0,desc:'Tổn thương mụn mủ toàn thân.'},
+    {id:926,name:'ĐẬU MÙA THỂ XUẤT HUYẾT',sys:'VIRUS',kind:'BOSS',lv:8,atk:2750,def:1700,eff:'NONE',effVal:0,desc:'Tỷ lệ tử vong cao.'}
+  ]},
+  {id:'st_covid',title:'Chương 4: Đại Dịch SARS-CoV-2 (2019)',boss:'☣️ Siêu Biến Thể Spike Đột Biến',lp:13000,env:'Lẩn Tránh Kháng Thể: Mỗi lượt AI triệu hồi liên tiếp 2 mầm bệnh!',pool:[
+    {id:927,name:'SARS-COV-2 GAI ĐỘT BIẾN',sys:'VIRUS',kind:'BOSS',lv:8,atk:2650,def:2100,eff:'NONE',effVal:0,desc:'Bám thụ thể ACE2 xâm nhập tế bào.'},
+    {id:928,name:'BIẾN THỂ KHÁNG HUYẾT THANH',sys:'VIRUS',kind:'BOSS',lv:8,atk:2900,def:2000,eff:'NONE',effVal:0,desc:'Né tránh kháng thể cũ.'}
+  ]}
+];
+
+function renderCampAndStory(){
+  $('campaignCardsGrid').innerHTML=CAMPAIGN_DATA.map(st=>{
+    const unl=st.id<=unlockedStage,clr=st.id<unlockedStage;
+    return `<div class="stage-box ${unl?'':'locked'} ${clr?'cleared':''}">
+      <div style="display:flex;justify-content:space-between"><b style="color:#38bdf8">${st.organ}</b><span style="color:${clr?'#4ade80':'#facc15'}">${clr?'✅ ĐÃ QUA':(unl?'🔥 MỞ':'🔒 KHÓA')}</span></div>
+      <div style="color:#f87171;font-weight:700">Boss: ${st.boss} (${st.lp} LP)</div>
+      <div style="color:#cbd5e1;font-size:11px">${st.env}</div>
+      <button class="btn ${unl?'b-gold':''}" onclick="startSpecialDuel('CAMPAIGN',${st.id})" ${unl?'':'disabled'}>⚔️ Xuất Trận Chuyên Nghiệp</button>
+    </div>`;
+  }).join('');
+  $('storyCardsGrid').innerHTML=STORY_DATA.map(ch=>{
+    const clr=clearedStories.includes(ch.id);
+    return `<div class="stage-box ${clr?'cleared':''}">
+      <div style="display:flex;justify-content:space-between"><b style="color:#facc15">${ch.title}</b><span style="color:${clr?'#4ade80':'#94a3b8'}">${clr?'🏆 HOÀN THÀNH':'☣️ NGUY CẤP'}</span></div>
+      <div style="color:#f87171;font-weight:700">Đại dịch: ${ch.boss} (${ch.lp} LP)</div>
+      <div style="color:#cbd5e1;font-size:11px">${ch.env}</div>
+      <button class="btn b-gold" onclick="startSpecialDuel('STORY','${ch.id}')">⚔️ Bước Vào Chiến Dịch</button>
+    </div>`;
+  }).join('');
+}
+
+function resetCampaignData(){
+  unlockedStage=0;clearedStories=[];saveData();renderCampAndStory();
+}
+let mode='NONE',matchKind='STANDARD',stageMeta=null,duelDeck=[];
+let pLp=8000,aiLp=8000,turn=1,rightTab='REC',drawnTurn=0,summonTurn=0,fuseTurn=0;
 let pMon=[null,null,null,null,null],pSt=[null,null,null,null,null],aiMon=[null,null,null,null,null],aiSt=[null,null,null,null,null];
 let envCard=null,hand=[],pGy=[],aiGy=[],sel=[],logs=[];
 let markP=null,markAI=null,timerSec=0,timerId=null;
 
-function addLog(m){$('log').innerText=m;logs.unshift(`[Lượt ${turn}] ${m}`);if(logs.length>40)logs.pop();if(rightTab==='LOG')rRight();}
+function addLog(m){$('log').innerText=m;logs.unshift(`[Lượt ${turn}] ${m}`);if(logs.length>50)logs.pop();if(rightTab==='LOG')rRight();}
+function isLibraryLocked(){return mode==='PRO'&&rules.proNoLib!==false;}
+
+function shuffleDeck(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+function updateModeUI(){
+  const locked=isLibraryLocked();
+  $('proLibLockMsg').style.display=locked?'block':'none';
+  $('modeBadge').innerText=mode==='PRO'?'🏆 CHUYÊN NGHIỆP':(mode==='FREE'?'⚔️ TỰ DO':'CHƯA ĐẤU');
+  $('deckRemCnt').innerText=mode==='PRO'?`${duelDeck.length} lá`:'∞';
+  rLib();
+}
 
 function rLib(){
   const q=$('qSearch').value.toLowerCase(),t=$('qType').value;
   $('dlCards').innerHTML=cards.map(c=>`<option value="${c.name}">`).join('');
   const list=cards.filter(c=>(t==='ALL'||c.kind===t)&&(c.name.toLowerCase().includes(q)||(c.code||'').toLowerCase().includes(q)||(c.sys||'').toLowerCase().includes(q)));
   $('libCnt').innerText=list.length;
-  $('libList').innerHTML=list.map(c=>`<div class="lib-it" onclick="inspect(${c.id})"><div style="flex:1;overflow:hidden"><div style="font-weight:700;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.name}</div><div style="font-size:10px;color:#94a3b8">[${c.sys||'BIO'}] ${c.kind} ★${c.lv||0} | ĐL:${c.atk}</div></div><div style="display:flex;gap:3px"><button class="btn b-green" style="padding:3px 5px" onclick="event.stopPropagation();addToHand(${c.id})">+Tay</button><button class="btn b-gold" style="padding:3px 5px" onclick="event.stopPropagation();openCardForm(${c.id})">✏️</button><button class="btn b-red" style="padding:3px 5px" onclick="event.stopPropagation();delCard(${c.id})">✕</button></div></div>`).join('');
+  const locked=isLibraryLocked();
+  $('libList').innerHTML=list.map(c=>`<div class="lib-it" onclick="inspect(${c.id})">
+    <div style="flex:1;overflow:hidden">
+      <div style="font-weight:700;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.name}</div>
+      <div style="font-size:10px;color:#94a3b8">[${c.sys||'BIO'}] ${c.kind} ★${c.lv||0} | ĐL:${c.atk}</div>
+    </div>
+    <div style="display:flex;gap:3px">
+      <button class="btn ${locked?'locked-btn':'b-green'}" style="padding:3px 5px" ${locked?'disabled title="Khóa trong Luật Đấu Chuyên Nghiệp"':''} onclick="event.stopPropagation();addToHand(${c.id})">${locked?'🔒':'+Tay'}</button>
+      <button class="btn b-gold" style="padding:3px 5px" onclick="event.stopPropagation();openCardForm(${c.id})">✏️</button>
+      <button class="btn b-red" style="padding:3px 5px" onclick="event.stopPropagation();delCard(${c.id})">✕</button>
+    </div>
+  </div>`).join('');
 }
+
 function addToHand(id){
+  if(isLibraryLocked())return addLog('🔒 Luật Đấu Chuyên Nghiệp: Cấm lấy bài trực tiếp từ Thư viện!');
   if(rules.maxHand>0&&hand.length>=rules.maxHand)return addLog(`🚫 Giới hạn tối đa ${rules.maxHand} lá trên tay!`);
-  const c=cards.find(x=>x.id===id);if(!c)return;hand.push({...c});rHand();addLog(`Đã thêm [${c.name}] lên tay.`);checkWin();
+  const c=cards.find(x=>x.id===id);if(!c)return;
+  hand.push({...c});rHand();addLog(`Đã thêm [${c.name}] lên tay.`);checkWin();
 }
 function delCard(id){if(!confirm('Xóa thẻ này?'))return;cards=cards.filter(x=>x.id!==id);saveData();rLib();}
 function inspect(v){
@@ -229,6 +526,88 @@ function rRight(){
     $('rBody').innerHTML=wins.map((w,i)=>`<div style="background:#151f36;border:1px solid #eab30866;padding:6px;border-radius:5px"><div style="display:flex;justify-content:space-between;color:#facc15;font-weight:700"><span>🏆 ${w.name}</span><span><button class="btn b-gold" style="padding:1px 5px;font-size:9px" onclick="openRecModal(null,${i})">✏️</button> <button class="btn b-red" style="padding:1px 5px;font-size:9px" onclick="wins.splice(${i},1);saveData();rRight()">✕</button></span></div><div style="font-size:9.5px;color:#4ade80">Vùng: ${zL[w.zone]||'Trên Sân'} (${w.pieces.length} mảnh)</div><div style="font-size:10.5px;color:#cbd5e1;margin-top:2px">${w.pieces.join(' + ')}</div></div>`).join('')||'<i style="color:#64748b">Chưa có tổ hợp Win.</i>';
   }else $('rBody').innerHTML=logs.map(l=>`<div style="font-size:10.5px;border-bottom:1px solid #1e293b;padding-bottom:3px;color:#cbd5e1">${l}</div>`).join('');
 }
+function startSpecialDuel(kind, id){
+  const data = kind==='CAMPAIGN' ? CAMPAIGN_DATA.find(x=>x.id===id) : STORY_DATA.find(x=>x.id===id);
+  if(!data)return;
+  matchKind=kind;stageMeta=data;
+  switchMainView('duel');
+  startDuel('PRO', true);
+}
+
+function startDuel(m, keepSpecial=false){
+  if(!keepSpecial){matchKind='STANDARD';stageMeta=null;}
+  if(m==='PRO'){
+    const bc=briefcases[activeBcIdx];
+    if(!bc||!bc.cards.length){
+      alert(`⚠️ "${bc?bc.name:'Vali'}" đang trống! Hãy nạp bài vào Vali trước khi Đấu Chuyên Nghiệp.`);
+      return switchMainView('briefcase');
+    }
+    duelDeck=shuffleDeck(bc.cards.map(c=>({...c})));
+  }else{
+    duelDeck=[];
+  }
+
+  $('endBanner').style.display='none';
+  mode=m;pLp=rules.lp;
+  aiLp=stageMeta?stageMeta.lp:rules.lp;
+  $('aiNameLbl').innerText=stageMeta?stageMeta.boss:'AI';
+  if(stageMeta){
+    $('envAlertBar').style.display='block';
+    $('envAlertBar').innerHTML=`⚠️ <b>${stageMeta.organ||stageMeta.title}</b> — ${stageMeta.env}`;
+  }else{
+    $('envAlertBar').style.display='none';
+  }
+
+  turn=1;drawnTurn=0;summonTurn=0;fuseTurn=0;envCard=null;markP=null;markAI=null;
+  pMon.fill(null);pSt.fill(null);aiMon.fill(null);aiSt.fill(null);hand=[];pGy=[];aiGy=[];sel=[];
+
+  drawCard(true, rules.startHand);
+  const aiPool=stageMeta?stageMeta.pool:cards.filter(c=>['MON','FLIP'].includes(c.kind)&&c.lv<=4);
+  if(aiPool.length)aiMon[2]={...aiPool[0],pos:'ATK',fd:false,buff:0,atkDone:false,posChanged:false};
+
+  updateModeUI();rBoard();startTimer();
+  addLog(`⚔️ Bắt đầu ${m==='PRO'?'Đấu Chuyên Nghiệp ['+briefcases[activeBcIdx].name+']':'Đấu Tự Do'} (${pLp} vs ${aiLp} LP)!`);
+}
+
+function drawMultiRandom(){
+  let x=parseInt($('drawXInput').value||'1',10);
+  if(isNaN(x)||x<1)x=1;
+  if(x>20)x=20;
+  drawCard(false, x);
+}
+
+function drawCard(silent=false, count=1){
+  if(!silent&&mode==='PRO'&&!rules.noLimit&&drawnTurn+count>rules.maxDraw){
+    return addLog(`🚫 Luật Pro: Tối đa ${rules.maxDraw} lá/lượt (hiện đã rút ${drawnTurn})!`);
+  }
+  let actualDrawn=0;
+  for(let i=0;i<count;i++){
+    if(rules.maxHand>0&&hand.length>=rules.maxHand){
+      if(!silent)addLog(`🚫 Đã đạt giới hạn ${rules.maxHand} lá trên tay!`);
+      break;
+    }
+    if(mode==='PRO'){
+      if(!duelDeck.length){
+        addLog('⚠️ Vali xuất trận đã hết bài (Deck Out)!');
+        break;
+      }
+      hand.push(duelDeck.pop());
+    }else{
+      const pool=cards.filter(c=>!recs.some(r=>r.res===c.name)),list=pool.length?pool:cards;
+      if(!list.length)break;
+      hand.push({...list[Math.floor(Math.random()*list.length)]});
+    }
+    actualDrawn++;
+  }
+  if(!silent&&actualDrawn>0)drawnTurn+=actualDrawn;
+  if(mode==='PRO')$('deckRemCnt').innerText=`${duelDeck.length} lá`;
+  rHand();
+  if(!silent&&actualDrawn>0){
+    addLog(`🃏 Rút ngẫu nhiên ${actualDrawn} lá (${hand.length}${rules.maxHand>0?'/'+rules.maxHand:''} trên tay).`);
+    checkWin();
+  }
+}
+
 function recalc(){
   const eb=envCard&&envCard.eff==='ENV_BOOST'?(+envCard.effVal||500):0;
   const pL=pMon.find(c=>c&&!c.fd&&['BUFF_ALL','BUFF_ATK'].includes(c.eff)),pLv=pL?(+pL.effVal||400):0;
@@ -264,12 +643,13 @@ function recalc(){
   aiMon.forEach(c=>{
     if(!c)return;
     const sb=c.eff==='BUFF_SELF'?(+c.effVal||300):0;
+    const stageBonus=(matchKind==='CAMPAIGN'&&stageMeta&&stageMeta.id===3)?300:0;
     let pasAtk=0;
     passives.forEach(p=>{
       if(p.src===c.name&&p.type==='COUNTER'&&(!p.linkWith||pNames.includes(p.linkWith))&&p.eff==='BUFF_ATK')pasAtk+=(+p.val||0);
       if(p.type==='COUNTER'&&pNames.includes(p.src)&&(!p.linkWith||p.linkWith===c.name)&&p.eff==='DEBUFF_OPP')pasAtk-=(+p.val||0);
     });
-    c.buff=eb+sb+(c!==aL?aLv:0)+pasAtk+(c.perm||0);
+    c.buff=eb+sb+stageBonus+(c!==aL?aLv:0)+pasAtk+(c.perm||0);
   });
 }
 
@@ -305,8 +685,17 @@ function rBoard(){
   };
   draw(aiSt,'aiStRow','AI','ST');draw(aiMon,'aiMonRow','AI','MON');draw(pMon,'pMonRow','P','MON');draw(pSt,'pStRow','P','ST');
 }
+
 function showResult(isWin,reason){
-  mode='NONE';stopTimer();
+  mode='NONE';stopTimer();updateModeUI();
+  if(isWin&&matchKind==='CAMPAIGN'&&stageMeta&&stageMeta.id===unlockedStage){
+    unlockedStage=Math.min(CAMPAIGN_DATA.length-1,unlockedStage+1);
+    saveData();renderCampAndStory();
+  }
+  if(isWin&&matchKind==='STORY'&&stageMeta&&!clearedStories.includes(stageMeta.id)){
+    clearedStories.push(stageMeta.id);
+    saveData();renderCampAndStory();
+  }
   $('ebIcon').innerText=isWin?'🏆':'☠️';
   $('ebTit').innerText=isWin?'ENDGAME':'DOOMSDAY';
   $('ebTit').style.color=isWin?'#facc15':'#ef4444';
@@ -327,36 +716,13 @@ function checkWin(){
 }
 function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}$('timerTag').innerText='';}
 function startTimer(){
-  stopTimer();
-  if(mode==='NONE'||!rules.turnTime||rules.turnTime<=0)return;
+  stopTimer();if(mode==='NONE'||!rules.turnTime||rules.turnTime<=0)return;
   timerSec=rules.turnTime;$('timerTag').innerText=`⏱️ ${timerSec}s`;
   timerId=setInterval(()=>{
     if(mode==='NONE')return stopTimer();
     timerSec--;$('timerTag').innerText=`⏱️ ${timerSec}s`;
     if(timerSec<=0){stopTimer();addLog('⏰ Hết thời gian lượt! Tự động Go On...');endTurn();}
   },1000);
-}
-
-function startDuel(m){
-  $('endBanner').style.display='none';
-  mode=m;pLp=rules.lp;aiLp=rules.lp;turn=1;drawnTurn=0;summonTurn=0;fuseTurn=0;envCard=null;markP=null;markAI=null;
-  pMon.fill(null);pSt.fill(null);aiMon.fill(null);aiSt.fill(null);hand=[];pGy=[];aiGy=[];sel=[];
-  for(let i=0;i<rules.startHand;i++)drawCard(true);
-  const base=cards.filter(c=>['MON','FLIP'].includes(c.kind)&&c.lv<=4);
-  if(base.length)aiMon[2]={...base[0],pos:'ATK',fd:false,buff:0,atkDone:false,posChanged:false};
-  rBoard();startTimer();
-  addLog(`⚔️ Bắt đầu ${m==='PRO'?'Đấu AI Pro':'Đấu Tự Do'} (${rules.lp} LP)!`);
-}
-
-function drawCard(silent){
-  if(!silent&&mode==='PRO'&&!rules.noLimit&&drawnTurn>=rules.maxDraw)return addLog(`🚫 Luật Pro: Tối đa ${rules.maxDraw} lá/lượt!`);
-  if(!silent&&rules.maxHand>0&&hand.length>=rules.maxHand)return addLog(`🚫 Giới hạn bài trên tay (${rules.maxHand} lá)!`);
-  const pool=cards.filter(c=>!recs.some(r=>r.res===c.name)),list=pool.length?pool:cards;
-  if(!list.length)return;
-  hand.push({...list[Math.floor(Math.random()*list.length)]});
-  if(!silent)drawnTurn++;
-  rHand();
-  if(!silent){addLog(`🃏 Rút 1 lá (${hand.length}${rules.maxHand>0?'/'+rules.maxHand:''}).`);checkWin();}
 }
 
 function discardSelected(){
@@ -366,6 +732,7 @@ function discardSelected(){
   sel.sort((a,b)=>b-a).forEach(i=>{pGy.push(hand[i]);hand.splice(i,1);});
   sel=[];rHand();rBoard();addLog(`🗑️ Đã hủy ${names.length} lá [${names.join(', ')}] xuống Mộ.`);
 }
+
 function openGraveyardPicker(who, spellName, tgtSys='ALL', customIdx=-1){
   const list=who==='P'?pGy:aiGy;
   const mons=list.map((c,i)=>({c,i})).filter(x=>['MON','FLIP','LINK','BOSS'].includes(x.c.kind)&&(tgtSys==='ALL'||x.c.sys===tgtSys));
@@ -387,19 +754,14 @@ function confirmRevivePick(who, gyIdx, spellName, handIdx){
   closeModal();rHand();rBoard();checkWin();
   addLog(`⚰️ [${spellName}]: Hồi sinh [${picked.name}] từ Mộ ${who==='P'?'Bạn':'Đối Phương'} lên sân!`);
 }
-
 function runEff(eff,name,val,tgt='ALL',tgtCard='',handIdx=-1){
   const v=+val||0;if(!eff||eff==='NONE')return true;
   if(eff==='HEAL'){const h=Math.abs(v)||1000;pLp+=h;addLog(`❤️ [${name}]: Hồi ${h} LP!`);return true;}
   if(eff==='BURN'){const b=Math.abs(v)||800;aiLp=Math.max(0,aiLp-b);addLog(`🔥 [${name}]: Gây ${b} sát thương LP địch!`);return true;}
-  if(eff==='DRAW'){const d=Math.abs(v)||2;for(let i=0;i<d;i++)drawCard(true);addLog(`🃏 [${name}]: Rút hiệu ứng ${d} lá!`);return true;}
+  if(eff==='DRAW'){const d=Math.abs(v)||2;drawCard(true,d);addLog(`🃏 [${name}]: Rút hiệu ứng ${d} lá!`);return true;}
   if(eff==='MILL'){const m=Math.abs(v)||2,pool=cards.filter(c=>!recs.some(r=>r.res===c.name));for(let i=0;i<m&&pool.length;i++)aiGy.push({...pool[Math.floor(Math.random()*pool.length)]});addLog(`🌪️ [${name}]: Hủy ${m} lá từ Bộ bài AI!`);return true;}
-  if(eff==='REVIVE_PICK'){
-    openGraveyardPicker('P',name,tgt,handIdx);return 'PENDING';
-  }
-  if(eff==='REVIVE_OPP_GY'){
-    openGraveyardPicker('AI',name,tgt,handIdx);return 'PENDING';
-  }
+  if(eff==='REVIVE_PICK'){openGraveyardPicker('P',name,tgt,handIdx);return 'PENDING';}
+  if(eff==='REVIVE_OPP_GY'){openGraveyardPicker('AI',name,tgt,handIdx);return 'PENDING';}
   if(eff==='LINK_TARGET_SPELL'){
     const pT=markP!==null&&pMon[markP]&&!pMon[markP].fd?pMon[markP]:null;
     const aT=markAI!==null&&aiMon[markAI]&&!aiMon[markAI].fd?aiMon[markAI]:null;
@@ -433,6 +795,7 @@ function runEff(eff,name,val,tgt='ALL',tgtCard='',handIdx=-1){
   }
   return true;
 }
+
 function applyHerdEffect(rec){
   if(!rec||!rec.herdEff||rec.herdEff==='NONE')return;
   const v=+rec.herdVal||0,sys=rec.reqSys||'ALL';
@@ -448,10 +811,8 @@ function togglePos(){
   if(c.fd){c.fd=false;c.pos='ATK';c.posChanged=true;addLog(`🔄 Lật ngửa [${c.name}] sang thế Công!`);rBoard();return;}
   if(c.kind==='LINK')return addLog('🚫 Quái LINK không thể chuyển sang thế Thủ!');
   if(c.posChanged)return addLog('⚠️ Quái này đã đổi thế trong lượt này!');
-  c.pos=c.pos==='ATK'?'DEF':'ATK';
-  c.posChanged=true;
-  addLog(`🔄 Xoay [${c.name}] sang thế ${c.pos==='ATK'?'⚔️ TẤN CÔNG':'🛡️ PHÒNG THỦ'}!`);
-  rBoard();
+  c.pos=c.pos==='ATK'?'DEF':'ATK';c.posChanged=true;
+  addLog(`🔄 Xoay [${c.name}] sang thế ${c.pos==='ATK'?'⚔️ TẤN CÔNG':'🛡️ PHÒNG THỦ'}!`);rBoard();
 }
 
 function triggerFieldLink(){
@@ -466,8 +827,7 @@ function triggerFieldLink(){
   if(pas.eff==='EVOLVE_CARD'&&pas.resCard){
     const evo=cards.find(x=>x.name===pas.resCard);
     if(!evo)return addLog(`⚠️ Không tìm thấy thẻ tiến hóa [${pas.resCard}]!`);
-    pGy.push(c);
-    pMon[idx]={...evo,pos:'ATK',fd:false,buff:0,atkDone:false,posChanged:false};
+    pGy.push(c);pMon[idx]={...evo,pos:'ATK',fd:false,buff:0,atkDone:false,posChanged:false};
     addLog(`🧬 TIẾN HÓA LINK [${pas.name}]: [${c.name}] tiến hóa thành [${evo.name}]!`);
     rBoard();return checkWin();
   }
@@ -475,14 +835,12 @@ function triggerFieldLink(){
     const t=(markAI!==null&&aiMon[markAI])?markAI:aiMon.findIndex(x=>x);
     if(t===-1)return addLog('⚠️ Không có quái địch để tiêu diệt!');
     const dead=aiMon[t];aiGy.push(dead);aiMon[t]=null;if(markAI===t)markAI=null;
-    addLog(`⚡ KÍCH HOẠT [${pas.name}]: Tiêu diệt [${dead.name}]!`);
-    rBoard();return checkWin();
+    addLog(`⚡ KÍCH HOẠT [${pas.name}]: Tiêu diệt [${dead.name}]!`);rBoard();return checkWin();
   }
   if(pas.eff==='HEAL_LP'){pLp+=(+pas.val||1000);addLog(`⚡ KÍCH HOẠT [${pas.name}]: Hồi ${pas.val||1000} LP!`);rBoard();return checkWin();}
   if(pas.eff==='BURN_LP'){aiLp=Math.max(0,aiLp-(+pas.val||1000));addLog(`⚡ KÍCH HOẠT [${pas.name}]: Gây ${pas.val||1000} sát thương LP địch!`);rBoard();return checkWin();}
   addLog(`✨ Nội tại [${pas.name}] của [${c.name}] đang tự động cộng hưởng chỉ số trên sân!`);
 }
-
 function doNormal(pos){
   if(sel.length!==1)return addLog('⚠️ Chọn đúng 1 lá bài trên tay!');
   const raw=hand[sel[0]];if(!['MON','FLIP','LINK','BOSS'].includes(raw.kind))return addLog('⚠️ Không phải Quái vật!');
@@ -495,6 +853,7 @@ function doNormal(pos){
   if(pos!=='SET'&&['DESTROY','HEAL','BURN','DRAW','MILL','DEBUFF_ATK'].includes(raw.eff))runEff(raw.eff,raw.name,raw.effVal,raw.targetSys,raw.targetCard);
   rHand();rBoard();checkWin();
 }
+
 const doFuse=()=>fuseOrLink('FUSE'),doLink=()=>fuseOrLink('LINK');
 function fuseOrLink(type){
   if(type==='FUSE'&&mode==='PRO'&&!rules.noLimit&&fuseTurn>=rules.maxFuse)return addLog(`🚫 Luật Pro: Tối đa ${rules.maxFuse} lần Dung hợp/lượt!`);
@@ -534,6 +893,7 @@ function fuseOrLink(type){
   }
   addLog(`❌ Chưa đủ nguyên liệu trên tay hoặc quái trên sân để ${type==='LINK'?'Link':'Dung hợp'}!`);
 }
+
 function doSpellTrap(){
   if(sel.length!==1)return addLog('⚠️ Chọn 1 thẻ Phép/Trang bị/Bẫy/Môi trường!');
   const handIdx=sel[0],raw=hand[handIdx];
@@ -576,7 +936,7 @@ function doAttackBtn(){
 }
 
 function attackWith(idx){
-  if(mode==='NONE')return addLog('💡 Bật [⚔️ Đấu Tự Do] hoặc [🏆 Đấu AI Pro] để chiến đấu!');
+  if(mode==='NONE')return addLog('💡 Bật [⚔️ Đấu Tự Do] hoặc [🏆 Đấu Chuyên Nghiệp] để chiến đấu!');
   const a=pMon[idx];if(!a)return;
   if(mode==='PRO'&&turn===1)return addLog('🚫 Luật Pro: Không tấn công lượt 1!');
   const trap=aiSt.findIndex(c=>c&&c.eff==='TRAP_KILL');
@@ -585,7 +945,7 @@ function attackWith(idx){
   const aPow=Math.max(0,a.atk+(a.buff||0));
   const t=(markAI!==null&&aiMon[markAI])?markAI:aiMon.findIndex(x=>x!==null);
   if(t===-1){
-    aiLp=Math.max(0,aiLp-aPow);addLog(`💥 ${a.name} tấn công trực tiếp! AI mất ${aPow} LP.`);
+    aiLp=Math.max(0,aiLp-aPow);addLog(`💥 ${a.name} tấn công trực tiếp! Đối thủ mất ${aPow} LP.`);
   }else{
     const d=aiMon[t],dPow=d.pos==='ATK'?Math.max(0,d.atk+(d.buff||0)):Math.max(0,d.def+(d.defBuff||0));
     if(aPow>dPow){aiGy.push(d);aiMon[t]=null;if(markAI===t)markAI=null;if(d.pos==='ATK')aiLp=Math.max(0,aiLp-(aPow-dPow));addLog(`⚔️ ${a.name} hạ gục mục tiêu 🎯 [${d.name}]!`);}
@@ -594,14 +954,30 @@ function attackWith(idx){
   }
   rBoard();checkWin();
 }
+
+function applySpecialEnvPenalties(){
+  if(!stageMeta)return;
+  if(matchKind==='CAMPAIGN'){
+    if(stageMeta.id===1&&pMon.filter(Boolean).length<2){pLp=Math.max(0,pLp-250);addLog('🫁 Viêm phế nang: Mất 250 LP do thiếu tế bào miễn dịch trên sân!');}
+    if(stageMeta.id===2){pLp=Math.max(0,pLp-350);addLog('💧 Mất nước điện giải: Mất 350 LP cuối lượt!');}
+  }else if(matchKind==='STORY'){
+    if(stageMeta.id==='st_plague'){pLp=Math.max(0,pLp-400);addLog('🐀 Độc tố Dịch hạch: Mất 400 LP!');}
+    if(stageMeta.id==='st_flu1918'){pLp=Math.max(0,pLp-350);aiLp=Math.max(0,aiLp-350);addLog('🌪️ Bão Cytokine 1918: Cả hai bên mất 350 LP!');}
+    if(stageMeta.id==='st_smallpox'&&!pMon.some(c=>c&&c.sys==='MIỄN DỊCH')){pLp=Math.max(0,pLp-450);addLog('☣️ Biến chứng Đậu mùa: Mất 450 LP do thiếu hệ MIỄN DỊCH!');}
+  }
+}
+
 function endTurn(){
   if(mode==='NONE')return addLog('💡 Bật chế độ đấu trước!');
   stopTimer();sel=[];rHand();addLog('🚀 GO ON! Chuyển lượt sang AI xử lý...');
   setTimeout(()=>{
-    const pool=cards.filter(c=>!recs.some(r=>r.res===c.name));
-    let pick=pool[Math.floor(Math.random()*pool.length)];
-    if(rules.ai==='HARD'){const top=pool.filter(c=>['MON','LINK','BOSS'].includes(c.kind)).sort((a,b)=>b.atk-a.atk)[0];if(top&&Math.random()<0.65)pick=top;}
-    if(pick){if(['TRAP','SPELL','EQUIP'].includes(pick.kind)){const s=aiSt.findIndex(x=>!x);if(s!==-1)aiSt[s]={...pick,fd:true};}else{const m=aiMon.findIndex(x=>!x);if(m!==-1)aiMon[m]={...pick,pos:'ATK',fd:false,buff:0,atkDone:false};}}
+    const pool=stageMeta?stageMeta.pool:cards.filter(c=>!recs.some(r=>r.res===c.name));
+    const spawnTimes=(matchKind==='STORY'&&stageMeta&&stageMeta.id==='st_covid')?2:1;
+    for(let sp=0;sp<spawnTimes;sp++){
+      let pick=pool[Math.floor(Math.random()*pool.length)];
+      if(rules.ai==='HARD'){const top=pool.filter(c=>['MON','LINK','BOSS'].includes(c.kind)).sort((a,b)=>b.atk-a.atk)[0];if(top&&Math.random()<0.65)pick=top;}
+      if(pick){if(['TRAP','SPELL','EQUIP'].includes(pick.kind)){const s=aiSt.findIndex(x=>!x);if(s!==-1)aiSt[s]={...pick,fd:true};}else{const m=aiMon.findIndex(x=>!x);if(m!==-1)aiMon[m]={...pick,pos:'ATK',fd:false,buff:0,atkDone:false};}}
+    }
     rBoard();
     setTimeout(()=>{
       const pTrap=pSt.findIndex(c=>c&&c.eff==='TRAP_KILL');
@@ -612,14 +988,16 @@ function endTurn(){
         if(t===-1)pLp=Math.max(0,pLp-aPow);
         else{const d=pMon[t],dPow=d.pos==='ATK'?Math.max(0,d.atk+(d.buff||0)):Math.max(0,d.def+(d.defBuff||0));if(aPow>dPow){pGy.push(d);pMon[t]=null;if(d.pos==='ATK')pLp=Math.max(0,pLp-(aPow-dPow));}}
       }
+      applySpecialEnvPenalties();
       turn++;drawnTurn=0;summonTurn=0;fuseTurn=0;
       pMon.forEach(c=>{if(c){c.atkDone=false;c.posChanged=false;}});
-      drawCard(true);rBoard();
+      drawCard(true,1);rBoard();
       if(!checkWin()){startTimer();addLog(`🔔 Lượt ${turn}: Lượt của bạn!`);}
     },450);
   },450);
 }
 function closeModal(){$('mBg').style.display='none';}
+
 
 function openCardForm(id){
   const c=id?cards.find(x=>x.id===id):null;$('mBg').style.display='flex';
@@ -650,6 +1028,7 @@ function commitCard(id){
   if(id){const i=cards.findIndex(x=>x.id===id);if(i!==-1)cards[i]=o;}else cards.push(o);
   saveData();rLib();inspect(o);closeModal();
 }
+
 function openRecModal(editRecIdx=null, editWinIdx=null){
   const r=editRecIdx!==null?recs[editRecIdx]:null;
   const w=editWinIdx!==null?wins[editWinIdx]:null;
@@ -689,6 +1068,7 @@ function openRecModal(editRecIdx=null, editWinIdx=null){
     <button class="btn b-gold" style="grid-column:span 2" onclick="saveNewWin(${editWinIdx!==null?editWinIdx:'null'})">${w?'💾 Cập Nhật Tổ Hợp Win':'🏆 Lưu Tổ Hợp Win'}</button>
   </div>`;
 }
+
 function openPassiveModal(editIdx=null){
   const p=editIdx!==null?passives[editIdx]:null;
   $('mBg').style.display='flex';
@@ -731,6 +1111,8 @@ function savePassive(editIdx){
   if(editIdx!==null)passives[editIdx]=obj;else passives.push(obj);
   saveData();switchTab('PAS');rBoard();closeModal();addLog(`⚡ Đã lưu nội tại [${name}]!`);
 }
+
+
 function openModal(type){
   $('mBg').style.display='flex';
   if(type==='ruleModal'){
@@ -738,16 +1120,17 @@ function openModal(type){
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0">
       <div><span class="lbl">❤️ LP khởi đầu:</span><input id="rLp" type="number" step="500" style="width:100%" value="${rules.lp}"></div>
       <div><span class="lbl">🌟 LP Max Win (0 = Tắt):</span><input id="rWinLp" type="number" step="1000" style="width:100%" value="${rules.winLp||0}"></div>
-      <div><span class="lbl">🃏 Bài rút đầu ván:</span><input id="rHand" type="number" min="3" max="10" style="width:100%" value="${rules.startHand}"></div>
-      <div><span class="lbl">🖐️ Giới hạn bài trên tay (0=∞):</span><input id="rMaxHand" type="number" min="0" max="15" style="width:100%" value="${rules.maxHand||0}"></div>
-      <div><span class="lbl">📥 Rút bài / lượt (Pro):</span><input id="rMaxDraw" type="number" min="1" max="10" style="width:100%" value="${rules.maxDraw||1}"></div>
+      <div><span class="lbl">🃏 Bài rút đầu ván:</span><input id="rHand" type="number" min="1" max="15" style="width:100%" value="${rules.startHand}"></div>
+      <div><span class="lbl">🖐️ Giới hạn bài trên tay (0=∞):</span><input id="rMaxHand" type="number" min="0" max="20" style="width:100%" value="${rules.maxHand||0}"></div>
+      <div><span class="lbl">📥 Rút bài / lượt (Pro):</span><input id="rMaxDraw" type="number" min="1" max="15" style="width:100%" value="${rules.maxDraw||1}"></div>
       <div><span class="lbl">⏱️ Thời gian 1 lượt (giây, 0=∞):</span><input id="rTime" type="number" min="0" max="300" step="5" style="width:100%" value="${rules.turnTime||0}"></div>
       <div><span class="lbl">⚔️ Triệu hồi thường / lượt:</span><input id="rMaxSum" type="number" min="1" max="10" style="width:100%" value="${rules.maxSummon||1}"></div>
       <div><span class="lbl">🧬 Dung hợp / lượt (Link ∞):</span><input id="rMaxFuse" type="number" min="1" max="10" style="width:100%" value="${rules.maxFuse||1}"></div>
       <div><span class="lbl">🤖 Độ khó AI:</span><select id="rAi" style="width:100%"><option value="EASY" ${rules.ai==='EASY'?'selected':''}>Dễ (Ngẫu nhiên)</option><option value="HARD" ${rules.ai==='HARD'?'selected':''}>Khó (Ưu tiên mạnh)</option></select></div>
       <div style="display:flex;flex-direction:column;justify-content:center;gap:4px">
+        <label style="color:#f87171;font-weight:700"><input id="rProNoLib" type="checkbox" ${rules.proNoLib!==false?'checked':''}> 🔒 Đấu Pro: Khóa lấy bài từ Thư viện</label>
         <label style="color:#4ade80"><input id="rDisc" type="checkbox" ${rules.allowDiscard!==false?'checked':''}> Cho phép Hủy bài xuống Mộ</label>
-        <label style="color:#38bdf8"><input id="rNoLim" type="checkbox" ${rules.noLimit?'checked':''}> Bỏ giới hạn lượt Pro</label>
+        <label style="color:#38bdf8"><input id="rNoLim" type="checkbox" ${rules.noLimit?'checked':''}> Bỏ giới hạn rút/triệu hồi lượt Pro</label>
       </div>
     </div>
     <button class="btn b-green" style="width:100%" onclick="applyRules()">💾 Áp Dụng Luật Chuyên Nghiệp</button>`;
@@ -763,12 +1146,12 @@ function openModal(type){
     <button class="btn b-blue" style="width:100%;margin-bottom:6px" onclick="if($('bgUrl').value)setBg('url('+$('bgUrl').value+') center/cover')">Áp Dụng Link</button>
     <label class="btn b-green" style="display:block;text-align:center;cursor:pointer">📁 Tải Ảnh Máy Tính<input type="file" accept="image/*" style="display:none" onchange="upBg(this)"></label>`;
   }else if(type==='saveModal'){
-    $('mBox').innerHTML=`<h3>💾 Sao Lưu / Nhập Dữ Liệu (Đồng Bộ V1 &amp; V4.6)</h3>
-    <textarea id="jBox" style="width:100%;height:110px;color:#38bdf8;margin:8px 0">${JSON.stringify({cards,recs,wins,passives,rules})}</textarea>
+    $('mBox').innerHTML=`<h3>💾 Sao Lưu / Nhập Dữ Liệu (Đồng Bộ V46+ &amp; V47)</h3>
+    <textarea id="jBox" style="width:100%;height:110px;color:#38bdf8;margin:8px 0">${JSON.stringify({cards,recs,wins,passives,rules,briefcases,activeBcIdx,unlockedStage,clearedStories})}</textarea>
     <div style="display:flex;gap:6px;margin-bottom:6px">
       <button class="btn b-blue" style="flex:1" onclick="$('jBox').select();document.execCommand('copy');alert('Đã copy!')">📋 Copy</button>
       <button class="btn b-green" style="flex:1" onclick="impJson()">📥 Nhập Ô Trên</button>
-      <button class="btn b-red" style="flex:1" onclick="if(confirm('Reset mặc định?')){localStorage.clear();loadData();rLib();rRight();rBoard();closeModal();}">🗑️ Reset</button>
+      <button class="btn b-red" style="flex:1" onclick="if(confirm('Reset mặc định?')){localStorage.clear();loadData();syncBcSelect();rLib();rRight();rBoard();closeModal();}">🗑️ Reset</button>
     </div>
     <div style="display:flex;gap:6px">
       <button class="btn b-gold" style="flex:1" onclick="dlJson()">⬇️ Xuất .JSON</button>
@@ -782,8 +1165,9 @@ function applyRules(){
   rules.startHand=+$('rHand').value||5;rules.maxHand=Math.max(0,+$('rMaxHand').value||0);
   rules.maxDraw=Math.max(1,+$('rMaxDraw').value||1);rules.turnTime=Math.max(0,+$('rTime').value||0);
   rules.maxSummon=Math.max(1,+$('rMaxSum').value||1);rules.maxFuse=Math.max(1,+$('rMaxFuse').value||1);
-  rules.ai=$('rAi').value;rules.allowDiscard=$('rDisc').checked;rules.noLimit=$('rNoLim').checked;
-  saveData();rBoard();if(mode!=='NONE')startTimer();closeModal();addLog('⚙️ Đã cập nhật luật chơi mới!');
+  rules.ai=$('rAi').value;rules.proNoLib=$('rProNoLib').checked;
+  rules.allowDiscard=$('rDisc').checked;rules.noLimit=$('rNoLim').checked;
+  saveData();updateModeUI();rBoard();if(mode!=='NONE')startTimer();closeModal();addLog('⚙️ Đã cập nhật luật chơi mới!');
 }
 
 function setBg(v){$('center').style.background=v;localStorage.setItem('kbs45_bg',v);closeModal();}
@@ -795,6 +1179,7 @@ function viewGy(who){
   const rows=list.map((c,i)=>`<div style="background:#090d16;padding:6px;border-radius:4px;display:flex;justify-content:space-between"><span>${i+1}. <b>${c.name}</b> [${c.kind}]</span><span>${c.atk}/${c.def}</span></div>`).join('');
   $('mBox').innerHTML=`<h3>🪦 Mộ Bài ${who==='P'?'Bạn':'AI'} (${list.length} lá)</h3><div style="margin:10px 0;max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:4px">${rows||'<i>Trống.</i>'}</div><button class="btn" style="width:100%" onclick="closeModal()">Đóng</button>`;
 }
+
 function viewExtra(who){
   const ex=cards.filter(c=>c.kind==='LINK'||recs.some(r=>r.res===c.name));$('mBg').style.display='flex';
   const rows=ex.map((c,i)=>`<div style="background:#090d16;padding:6px;border-radius:4px;display:flex;justify-content:space-between"><span>${i+1}. <b>${c.name}</b> [${c.kind}]</span><span>ĐL: ${c.atk}</span></div>`).join('');
@@ -810,6 +1195,7 @@ function saveNewRec(editIdx=null){
   if(editIdx!==null)recs[editIdx]=obj;else recs.push(obj);
   saveData();switchTab('REC');closeModal();addLog(`🔗 Đã lưu công thức [${res}]!`);
 }
+
 function saveNewWin(editIdx=null){
   const n=$('wName').value.trim().toUpperCase(),pieces=['wP1','wP2','wP3','wP4','wP5'].map(id=>$(id).value.trim().toUpperCase()).filter(Boolean);
   if(!n||pieces.length<2)return alert('Nhập tên và ít nhất 2 mảnh thẻ!');
@@ -817,19 +1203,38 @@ function saveNewWin(editIdx=null){
   if(editIdx!==null)wins[editIdx]=obj;else wins.push(obj);
   saveData();switchTab('WIN');closeModal();addLog(`🏆 Đã lưu Tổ hợp Win [${n}]!`);
 }
-function impJson(){try{const d=JSON.parse($('jBox').value);if(d.cards)cards=d.cards;if(d.recs)recs=d.recs.map(normRec);if(d.wins)wins=d.wins.map(normWin);if(d.passives)passives=d.passives.map(normPas);if(d.rules)rules={...rules,...d.rules};saveData();rLib();rRight();rBoard();closeModal();}catch(e){alert('JSON lỗi!');}}
-function dlJson(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({cards,recs,wins,passives,rules},null,2)],{type:'application/json'}));a.download='kaiba-bio-v4.6.json';a.click();}
-function upJson(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{$('jBox').value=e.target.result;impJson();};r.readAsText(f);}
 
-rLib();rRight();rBoard();
-</script>
+function impJson(){
+  try{
+    const d=JSON.parse($('jBox').value);
+    if(d.cards)cards=d.cards;
+    if(d.recs)recs=d.recs.map(normRec);
+    if(d.wins)wins=d.wins.map(normWin);
+    if(d.passives)passives=d.passives.map(normPas);
+    if(d.rules)rules={...rules,...d.rules};
+    if(Array.isArray(d.briefcases)&&d.briefcases.length===3)briefcases=d.briefcases;
+    if(d.activeBcIdx!==undefined)activeBcIdx=+d.activeBcIdx||0;
+    if(d.unlockedStage!==undefined)unlockedStage=+d.unlockedStage||0;
+    if(Array.isArray(d.clearedStories))clearedStories=d.clearedStories;
+    saveData();syncBcSelect();rLib();rRight();rBoard();renderCampAndStory();closeModal();
+  }catch(e){alert('JSON lỗi!');}
+}
 
+function dlJson(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({cards,recs,wins,passives,rules,briefcases,activeBcIdx,unlockedStage,clearedStories},null,2)],{type:'application/json'}));
+  a.download='kaiba-bio-v4.7-sync.json';a.click();
+}
 
-<script>
-const GAS_URL = localStorage.getItem('kbs46_gas_url') || '';
+function upJson(i){
+  const f=i.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{$('jBox').value=e.target.result;impJson();};
+  r.readAsText(f);
+}
 
 function addCloudButtons() {
-  const bar = document.querySelector('header div:last-child');
+  const bar = $('headerTools');
   if (!bar) return;
   bar.insertAdjacentHTML('beforeend', `
     <button class="btn b-teal" onclick="cloudSave()">☁️ Lưu Cloud</button>
@@ -852,7 +1257,8 @@ async function cloudSave() {
   const slotKey = prompt('Nhập tên mã lưu (VD: SAVE_1 hoặc để trống mặc định):', 'DEFAULT_SAVE') || 'DEFAULT_SAVE';
   const fullData = {
     cards, recs, wins, passives, rules,
-    duelState: { mode, pLp, aiLp, turn, pMon, pSt, aiMon, aiSt, envCard, hand, pGy, aiGy }
+    briefcases, activeBcIdx, unlockedStage, clearedStories,
+    duelState: { mode, matchKind, stageMeta, duelDeck, pLp, aiLp, turn, pMon, pSt, aiMon, aiSt, envCard, hand, pGy, aiGy }
   };
   addLog('☁️ Đang lưu dữ liệu lên Google Cloud...');
   try {
@@ -882,22 +1288,33 @@ async function cloudLoad() {
     if (d.wins) wins = d.wins.map(normWin);
     if (d.passives) passives = d.passives.map(normPas);
     if (d.rules) rules = { ...rules, ...d.rules };
+    if (Array.isArray(d.briefcases) && d.briefcases.length === 3) briefcases = d.briefcases;
+    if (d.activeBcIdx !== undefined) activeBcIdx = +d.activeBcIdx || 0;
+    if (d.unlockedStage !== undefined) unlockedStage = +d.unlockedStage || 0;
+    if (Array.isArray(d.clearedStories)) clearedStories = d.clearedStories;
+
     if (d.duelState && d.duelState.mode !== 'NONE' && confirm('Phát hiện ván đấu đang chơi dở trên Cloud. Khôi phục ván đấu luôn?')) {
       const s = d.duelState;
-      mode = s.mode; pLp = s.pLp; aiLp = s.aiLp; turn = s.turn;
+      mode = s.mode; matchKind = s.matchKind || 'STANDARD'; stageMeta = s.stageMeta || null;
+      duelDeck = s.duelDeck || []; pLp = s.pLp; aiLp = s.aiLp; turn = s.turn;
       pMon = s.pMon; pSt = s.pSt; aiMon = s.aiMon; aiSt = s.aiSt;
       envCard = s.envCard; hand = s.hand; pGy = s.pGy; aiGy = s.aiGy;
       startTimer();
     }
-    saveData(); rLib(); rRight(); rHand(); rBoard();
+    saveData(); syncBcSelect(); updateModeUI(); rLib(); rRight(); rHand(); rBoard(); renderCampAndStory();
     addLog(`✅ Đã đồng bộ dữ liệu [${slotKey}] từ Cloud!`);
   } catch (e) {
     alert('Lỗi tải dữ liệu từ Google Script!');
   }
 }
 
+syncBcSelect();
 addCloudButtons();
+updateModeUI();
+rLib();
+rRight();
+rBoard();
+renderCampAndStory();
 </script>
-
 </body>
 </html>
