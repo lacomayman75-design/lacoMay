@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>KAIBA BIO-STUDIO PRO v4.6+</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
+body{background:#090d16;color:#e2e8f0;display:flex;flex-direction:column;height:100vh;overflow:hidden;font-size:12px}
+header{background:#0f172a;padding:6px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;gap:5px;flex-wrap:wrap}
+.logo{font-weight:900;color:#38bdf8;font-size:14px}
+.btn{background:#1e293b;color:#f8fafc;border:1px solid #334155;padding:5px 8px;border-radius:4px;cursor:pointer;font-weight:600;font-size:11px;transition:.15s}
+.btn:hover{filter:brightness(1.2)}.b-blue{background:#0284c7;border-color:#0369a1}.b-green{background:#059669;border-color:#047857}
+.b-red{background:#dc2626;border-color:#b91c1c}.b-gold{background:#d97706;border-color:#b45309}.b-purp{background:#7c3aed;border-color:#6d28d9}.b-teal{background:#0d9488;border-color:#0f766e}
+main{display:grid;grid-template-columns:255px 1fr 265px;flex:1;overflow:hidden}
+aside{background:#0d1322;border-right:1px solid #1e293b;display:flex;flex-direction:column;overflow:hidden}
+aside.right{border-right:none;border-left:1px solid #1e293b}
+.p-hdr{background:#131c31;padding:6px 8px;font-weight:700;color:#38bdf8;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center}
+#libList{flex:1;overflow-y:auto;padding:6px;display:flex;flex-direction:column;gap:5px}
+.lib-it{background:#151f36;border:1px solid #263554;padding:5px;border-radius:4px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.lib-it:hover{border-color:#38bdf8}
+#insp{height:205px;background:#0b101d;border-top:1px solid #1e293b;padding:8px;overflow-y:auto}
+#center{display:flex;flex-direction:column;justify-content:space-between;padding:8px;background:radial-gradient(circle,#131e36,#070b14);overflow:hidden;position:relative}
+.t-bar{display:flex;justify-content:space-between;align-items:center;background:#0f172acc;padding:5px 12px;border-radius:6px;border:1px solid #1e293b;gap:8px;flex-wrap:wrap}
+.f-grid{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;flex:1}
+.f-row,.row{display:flex;align-items:center;justify-content:center;gap:6px}
+.slot{width:64px;height:82px;border:1px dashed #334155;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#090d1699;cursor:pointer;font-size:10px;color:#64748b;text-align:center;position:relative}
+.z-box{width:66px;height:82px;border:1.5px solid #475569;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0f172acc;cursor:pointer;font-size:10px;font-weight:700;text-align:center;padding:2px}
+.z-gy{border-color:#ef4444;color:#fca5a5}.z-env{border-color:#06b6d4;color:#67e8f9}.z-dk{border-color:#3b82f6;color:#93c5fd}
+.card{width:62px;height:80px;border-radius:4px;padding:3px;display:flex;flex-direction:column;justify-content:space-between;font-size:9px;font-weight:700;border:1.5px solid #64748b;user-select:none;text-align:center;overflow:hidden;position:relative}
+.MON,.BOSS{background:#451a03;border-color:#d97706}.FLIP{background:#4c0519;border-color:#e11d48}.LINK{background:#172554;border-color:#3b82f6}
+.SPELL,.EQUIP{background:#022c22;border-color:#10b981}.TRAP{background:#3b0764;border-color:#a855f7}.ENV{background:#083344;border-color:#06b6d4}
+.sel{outline:2.5px solid #facc15;transform:translateY(-6px)}.def{transform:rotate(90deg)}.fd{background:#1e293b!important;color:transparent!important;border-color:#475569}
+.marked{outline:2.5px solid #fb923c!important;box-shadow:0 0 12px #fb923c}
+.m-tag{position:absolute;top:1px;right:1px;background:#ea580c;color:#fff;font-size:8px;padding:0 3px;border-radius:2px}
+.p-tag{position:absolute;top:1px;left:1px;background:#7c3aed;color:#fff;font-size:8px;padding:0 3px;border-radius:2px}
+#log{text-align:center;color:#38bdf8;font-weight:600;padding:4px 8px;background:#0f172ae6;border-radius:4px;font-size:11.5px;border:1px solid #1e293b;width:100%}
+#hand{display:flex;justify-content:center;gap:5px;min-height:86px;padding:4px;background:#0d1322cc;border:1px solid #1e293b;border-radius:6px;overflow-x:auto}
+#actBar{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;padding-top:4px}
+.tabs{display:flex;border-bottom:1px solid #1e293b}.tab{flex:1;padding:6px 2px;text-align:center;cursor:pointer;background:#0d1322;font-weight:700;color:#94a3b8;font-size:10.5px}
+.tab.active{background:#1e293b;color:#38bdf8;border-bottom:2px solid #38bdf8}
+#rBody{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px}
+#mBg{display:none;position:fixed;inset:0;background:#000b;z-index:99;align-items:center;justify-content:center}
+.modal{background:#131c31;border:1px solid #334155;border-radius:8px;padding:14px;width:550px;max-width:95vw;max-height:90vh;overflow-y:auto}
+input,select,textarea{background:#090d16;color:#fff;border:1px solid #334155;padding:5px;border-radius:4px;font-size:11.5px}
+.lbl{font-size:10.5px;color:#94a3b8;display:block;margin-bottom:2px;font-weight:600}
+#endBanner{display:none;position:absolute;inset:0;background:#050811eb;z-index:50;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🧬 KAIBA BIO-STUDIO PRO v4.6+</div>
+  <div style="display:flex;gap:4px;flex-wrap:wrap">
+    <button class="btn b-blue" onclick="openCardForm(null)">+ Tạo Thẻ</button>
+    <button class="btn b-purp" onclick="openRecModal()">+ Công Thức &amp; Win</button>
+    <button class="btn b-teal" onclick="openPassiveModal()">⚡ Nội Tại &amp; Link</button>
+    <button class="btn b-gold" onclick="openModal('ruleModal')">⚙️ Luật &amp; AI</button>
+    <button class="btn" onclick="openModal('bgModal')">🖼️ Nền</button>
+    <button class="btn" onclick="openModal('saveModal')">💾 Sao Lưu / Nhập</button>
+    <button class="btn b-green" onclick="startDuel('FREE')">⚔️ Đấu Tự Do</button>
+    <button class="btn b-red" onclick="startDuel('PRO')">🏆 Đấu AI Pro</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="p-hdr"><span>📚 THƯ VIỆN (<span id="libCnt">0</span>)</span><button class="btn b-blue" onclick="drawCard()">Rút 1 Lá</button></div>
+    <div style="padding:5px;display:flex;gap:4px;border-bottom:1px solid #1e293b">
+      <input id="qSearch" placeholder="Tìm tên/mã/hệ..." style="flex:1" oninput="rLib()">
+      <select id="qType" onchange="rLib()"><option value="ALL">Tất cả</option><option value="MON">MON</option><option value="FLIP">FLIP</option><option value="LINK">LINK</option><option value="BOSS">BOSS</option><option value="EQUIP">EQUIP</option><option value="SPELL">SPELL</option><option value="TRAP">TRAP</option><option value="ENV">ENV</option></select>
+    </div>
+    <div id="libList"></div>
+    <div id="insp">👈 Bấm vào thẻ bất kỳ để xem chỉ số &amp; hiệu ứng...</div>
+  </aside>
+  <section id="center">
+    <div id="endBanner">
+      <div id="ebIcon" style="font-size:56px;margin-bottom:6px">🏆</div>
+      <div id="ebTit" style="font-size:34px;font-weight:900;letter-spacing:2px;margin-bottom:6px">ENDGAME</div>
+      <div id="ebSub" style="color:#cbd5e1;font-size:13.5px;margin-bottom:16px"></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn b-green" onclick="$('endBanner').style.display='none';startDuel('FREE')">⚔️ Đấu Tự Do</button>
+        <button class="btn b-red" onclick="$('endBanner').style.display='none';startDuel('PRO')">🏆 Đấu AI Pro</button>
+        <button class="btn" onclick="$('endBanner').style.display='none'">Đóng</button>
+      </div>
+    </div>
+    <div class="t-bar">
+      <div>🤖 AI LP: <b id="aiLp" style="color:#f87171">8000</b></div>
+      <div style="color:#facc15;font-weight:700">🌐 Môi trường: <span id="envName">CHƯA KÍCH HOẠT</span> <span id="timerTag" style="color:#fb923c;margin-left:6px"></span></div>
+      <div>🧑 BẠN LP: <b id="pLp" style="color:#4ade80">8000</b> <span id="winLpTag" style="font-size:10px;color:#38bdf8"></span></div>
+    </div>
+    <div class="f-grid">
+      <div class="f-row">
+        <div class="z-box z-gy" onclick="viewGy('AI')">🪦 MỘ AI<br><b id="aiGyCnt" style="font-size:13px">0</b></div>
+        <div class="row" id="aiStRow"></div>
+        <div class="z-box z-dk">🤖 BỘ BÀI<br>AI</div>
+      </div>
+      <div class="f-row">
+        <div class="z-box" style="border-color:#8b5cf6;color:#c4b5fd" onclick="viewExtra('AI')">🔗 EXTRA<br>AI</div>
+        <div class="row" id="aiMonRow"></div>
+        <div class="z-box z-env">🌐 SÂN<br>AI</div>
+      </div>
+      <div id="log">💡 Bấm vào quái trên sân để Đánh dấu 🎯, hoặc chọn bài trên tay để Triệu hồi / Trang bị / Link!</div>
+      <div class="f-row">
+        <div class="z-box z-env" onclick="inspectEnv()">🌐 MÔI TRƯỜNG<br><span id="pEnvShort" style="font-size:9px;color:#fff">Trống</span></div>
+        <div class="row" id="pMonRow"></div>
+        <div class="z-box" style="border-color:#8b5cf6;color:#c4b5fd" onclick="viewExtra('P')">🔗 EXTRA<br>BẠN</div>
+      </div>
+      <div class="f-row">
+        <div class="z-box z-dk" onclick="drawCard()">🃏 RÚT BÀI<br>(Click)</div>
+        <div class="row" id="pStRow"></div>
+        <div class="z-box z-gy" onclick="viewGy('P')">🪦 MỘ BẠN<br><b id="pGyCnt" style="font-size:13px">0</b></div>
+      </div>
+    </div>
+    <div>
+      <div id="hand"></div>
+      <div id="actBar">
+        <button class="btn b-red" onclick="doFuse()">🧬 Dung Hợp</button>
+        <button class="btn b-purp" onclick="doLink()">🔗 Triệu Hồi Link</button>
+        <button class="btn b-gold" onclick="doNormal('ATK')">⚔️ Thú Ngửa</button>
+        <button class="btn" onclick="doNormal('SET')">🛡️ Úp Thủ</button>
+        <button class="btn" style="background:#0369a1" onclick="togglePos()">🔄 Xoay Công/Thủ</button>
+        <button class="btn b-green" onclick="doSpellTrap()">✨ Phép/Equip/Bẫy</button>
+        <button class="btn" style="background:#9333ea" onclick="triggerFieldLink()">⚡ Kích Nội Tại/Tiến Hóa</button>
+        <button class="btn b-teal" onclick="doAttackBtn()">🎯 Tấn Công</button>
+        <button class="btn b-red" id="btnDiscard" onclick="discardSelected()">🗑️ Hủy Mộ</button>
+        <button class="btn b-blue" onclick="endTurn()">🚀 Go On</button>
+      </div>
+    </div>
+  </section>
+  <aside class="right">
+    <div class="tabs">
+      <div class="tab active" id="tRec" onclick="switchTab('REC')">🧬 Công Thức</div>
+      <div class="tab" id="tPas" onclick="switchTab('PAS')">⚡ Nội Tại</div>
+      <div class="tab" id="tWin" onclick="switchTab('WIN')">🏆 Win</div>
+      <div class="tab" id="tLog" onclick="switchTab('LOG')">📜 Log</div>
+    </div>
+    <div id="rBody"></div>
+  </aside>
+</main>
+<div id="mBg" onclick="if(event.target===this)closeModal()"><div class="modal" id="mBox"></div></div>
+<datalist id="dlCards"></datalist>
+
+
+<script>
+const $=id=>document.getElementById(id);
+const DEF_CARDS=[
+  {id:1,code:'BIO-001',name:'INFLUENZA VIRUS',sys:'VIRUS',kind:'MON',lv:4,atk:1600,def:1200,eff:'NONE',effVal:0,targetSys:'ALL',targetCard:'',linkArrows:'↙↘',img:'',desc:'Virus cúm biến chủng nhanh, nguyên liệu dung hợp cốt lõi.'},
+  {id:2,code:'BIO-002',name:'TRỰC KHUẨN LAO',sys:'VI KHUẨN',kind:'MON',lv:4,atk:1500,def:1300,eff:'NONE',effVal:0,targetSys:'ALL',targetCard:'',linkArrows:'',img:'',desc:'Vi khuẩn kháng thuốc tuyến đầu có sức bền cao.'},
+  {id:3,code:'IMM-003',name:'ĐẠI THỰC BÀO',sys:'MIỄN DỊCH',kind:'MON',lv:4,atk:1800,def:1600,eff:'BUFF_SELF',effVal:500,targetSys:'MIỄN DỊCH',targetCard:'',linkArrows:'',img:'',desc:'Chiến binh thực bào bảo vệ cơ thể (+500 Độc lực bản thân).'},
+  {id:4,code:'BAC-004',name:'MEGA SIÊU TỤ CẦU',sys:'VI KHUẨN',kind:'MON',lv:8,atk:3100,def:2500,eff:'DESTROY',effVal:1,targetSys:'ALL',targetCard:'',linkArrows:'',img:'',desc:'Siêu vi khuẩn kháng mọi kháng sinh. Triệu hồi tiêu diệt 1 quái địch.'},
+  {id:5,code:'LNK-005',name:'LINK-2 ĐỘT BIẾN',sys:'VIRUS',kind:'LINK',lv:2,atk:2400,def:0,eff:'BUFF_ALL',effVal:400,targetSys:'VIRUS',targetCard:'',linkArrows:'↙↘',img:'',desc:'Triệu hồi Link theo công thức hoặc 2 quái VIRUS trên sân. Quần thể: +400 ATK hệ VIRUS.'},
+  {id:6,code:'VAC-006',name:'HUYẾT THANH TÁI SINH',sys:'VACCINE',kind:'SPELL',lv:0,atk:0,def:0,eff:'REVIVE_PICK',effVal:1,targetSys:'ALL',targetCard:'',linkArrows:'',img:'',desc:'Mở Mộ bạn hoặc Mộ địch để chọn hồi sinh 1 quái vật lên sân.'},
+  {id:7,code:'ENV-007',name:'PHÒNG THÍ NGHIỆM P4',sys:'VACCINE',kind:'ENV',lv:0,atk:0,def:0,eff:'ENV_BOOST',effVal:500,targetSys:'ALL',targetCard:'',linkArrows:'',img:'',desc:'Môi trường: Tăng 500 Độc lực cho toàn bộ quái vật trên sân.'},
+  {id:8,code:'TRP-008',name:'BẪY CÁCH LY SINH HỌC',sys:'MIỄN DỊCH',kind:'TRAP',lv:0,atk:0,def:0,eff:'TRAP_KILL',effVal:1,targetSys:'ALL',targetCard:'',linkArrows:'',img:'',desc:'Khi đối thủ tấn công, vô hiệu hóa đòn đánh và tiêu diệt quái tấn công.'},
+  {id:9,code:'EQP-009',name:'GIÁP KHÁNG THỂ IGG',sys:'MIỄN DỊCH',kind:'EQUIP',lv:0,atk:0,def:0,eff:'EQUIP',effVal:700,targetSys:'ALL',targetCard:'',linkArrows:'',img:'',desc:'Trang bị cho 1 quái vật đã đánh dấu 🎯: Tăng 700 Độc lực.'}
+];
+const DEF_RECS=[
+  {type:'LINK',mode:'FIELD',tag:'Link Quần Thể Virus',reqSys:'VIRUS',reqCnt:2,reqLv:4,herdEff:'BUFF_SYS',herdVal:400,mats:['INFLUENZA VIRUS','TRỰC KHUẨN LAO'],res:'LINK-2 ĐỘT BIẾN'},
+  {type:'FUSE',mode:'HAND',tag:'Dung Hợp VK',mats:['INFLUENZA VIRUS','TRỰC KHUẨN LAO','ĐẠI THỰC BÀO'],res:'MEGA SIÊU TỤ CẦU'}
+];
+const DEF_WINS=[{name:'ĐẠI DỊCH TOÀN CẦU',zone:'FIELD',pieces:['LINK-2 ĐỘT BIẾN','MEGA SIÊU TỤ CẦU']}];
+const DEF_PASSIVES=[
+  {name:'CỘNG HƯỞNG ĐỘC LỰC',type:'RESONANCE',src:'INFLUENZA VIRUS',linkWith:'TRỰC KHUẨN LAO',cond:'SAME_FIELD',eff:'BUFF_ATK',val:600,resCard:''},
+  {name:'KHẮC CHẾ MIỄN DỊCH',type:'COUNTER',src:'ĐẠI THỰC BÀO',linkWith:'INFLUENZA VIRUS',cond:'OPP_FIELD',eff:'DEBUFF_OPP',val:700,resCard:''},
+  {name:'TIẾN HÓA SIÊU VI KHUẨN',type:'EVOLVE',src:'TRỰC KHUẨN LAO',linkWith:'LINK-2 ĐỘT BIẾN',cond:'SAME_FIELD',eff:'EVOLVE_CARD',val:0,resCard:'MEGA SIÊU TỤ CẦU'}
+];
+
+let cards=[],recs=[],wins=[],passives=[];
+let rules={lp:8000,winLp:0,ai:'HARD',startHand:5,maxDraw:1,maxSummon:1,maxFuse:1,maxHand:7,allowDiscard:true,turnTime:0,noLimit:false};
+const normRec=r=>({type:r.type||'FUSE',mode:r.mode||'HAND',tag:r.tag||'Combo',reqSys:r.reqSys||'ALL',reqCnt:+r.reqCnt||2,reqLv:+r.reqLv||0,herdEff:r.herdEff||'NONE',herdVal:+r.herdVal||0,mats:Array.isArray(r.mats)?r.mats:[r.a,r.b,r.c].filter(Boolean),res:r.res});
+const normWin=w=>Array.isArray(w.pieces)?{name:w.name,zone:w.zone||'FIELD',pieces:w.pieces.filter(Boolean)}:{name:w.name,zone:w.zone||'FIELD',pieces:[w.a,w.b,w.c,w.d,w.e].filter(Boolean)};
+const normPas=p=>({name:p.name||'Nội tại',type:p.type||'RESONANCE',src:p.src||'',linkWith:p.linkWith||'',cond:p.cond||'SAME_FIELD',eff:p.eff||'BUFF_ATK',val:+p.val||0,resCard:p.resCard||''});
+
+function loadData(){
+  try{
+    cards=JSON.parse(localStorage.getItem('kbs45_cards'))||JSON.parse(JSON.stringify(DEF_CARDS));
+    recs=(JSON.parse(localStorage.getItem('kbs45_recs'))||DEF_RECS).map(normRec);
+    wins=(JSON.parse(localStorage.getItem('kbs45_wins'))||DEF_WINS).map(normWin);
+    passives=(JSON.parse(localStorage.getItem('kbs45_passives'))||DEF_PASSIVES).map(normPas);
+    const r=JSON.parse(localStorage.getItem('kbs45_rules'));if(r)rules={...rules,...r};
+  }catch(e){cards=JSON.parse(JSON.stringify(DEF_CARDS));recs=DEF_RECS.map(normRec);wins=DEF_WINS.map(normWin);passives=DEF_PASSIVES.map(normPas);}
+}
+function saveData(){
+  localStorage.setItem('kbs45_cards',JSON.stringify(cards));
+  localStorage.setItem('kbs45_recs',JSON.stringify(recs));
+  localStorage.setItem('kbs45_wins',JSON.stringify(wins));
+  localStorage.setItem('kbs45_passives',JSON.stringify(passives));
+  localStorage.setItem('kbs45_rules',JSON.stringify(rules));
+}
+loadData();
+let mode='NONE',pLp=8000,aiLp=8000,turn=1,rightTab='REC',drawnTurn=0,summonTurn=0,fuseTurn=0;
+let pMon=[null,null,null,null,null],pSt=[null,null,null,null,null],aiMon=[null,null,null,null,null],aiSt=[null,null,null,null,null];
+let envCard=null,hand=[],pGy=[],aiGy=[],sel=[],logs=[];
+let markP=null,markAI=null,timerSec=0,timerId=null;
+
+function addLog(m){$('log').innerText=m;logs.unshift(`[Lượt ${turn}] ${m}`);if(logs.length>40)logs.pop();if(rightTab==='LOG')rRight();}
+
+function rLib(){
+  const q=$('qSearch').value.toLowerCase(),t=$('qType').value;
+  $('dlCards').innerHTML=cards.map(c=>`<option value="${c.name}">`).join('');
+  const list=cards.filter(c=>(t==='ALL'||c.kind===t)&&(c.name.toLowerCase().includes(q)||(c.code||'').toLowerCase().includes(q)||(c.sys||'').toLowerCase().includes(q)));
+  $('libCnt').innerText=list.length;
+  $('libList').innerHTML=list.map(c=>`<div class="lib-it" onclick="inspect(${c.id})"><div style="flex:1;overflow:hidden"><div style="font-weight:700;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.name}</div><div style="font-size:10px;color:#94a3b8">[${c.sys||'BIO'}] ${c.kind} ★${c.lv||0} | ĐL:${c.atk}</div></div><div style="display:flex;gap:3px"><button class="btn b-green" style="padding:3px 5px" onclick="event.stopPropagation();addToHand(${c.id})">+Tay</button><button class="btn b-gold" style="padding:3px 5px" onclick="event.stopPropagation();openCardForm(${c.id})">✏️</button><button class="btn b-red" style="padding:3px 5px" onclick="event.stopPropagation();delCard(${c.id})">✕</button></div></div>`).join('');
+}
+function addToHand(id){
+  if(rules.maxHand>0&&hand.length>=rules.maxHand)return addLog(`🚫 Giới hạn tối đa ${rules.maxHand} lá trên tay!`);
+  const c=cards.find(x=>x.id===id);if(!c)return;hand.push({...c});rHand();addLog(`Đã thêm [${c.name}] lên tay.`);checkWin();
+}
+function delCard(id){if(!confirm('Xóa thẻ này?'))return;cards=cards.filter(x=>x.id!==id);saveData();rLib();}
+function inspect(v){
+  const c=typeof v==='object'?v:cards.find(x=>x.id===v);if(!c)return;
+  const st=['SPELL','TRAP','ENV','EQUIP'].includes(c.kind)?`Loại thẻ: <b>${c.kind}</b>`:`ĐỘC LỰC: <b style="color:#f87171">${Math.max(0,c.atk+(c.buff||0))}</b> | ĐỀ KHÁNG: <b style="color:#38bdf8">${Math.max(0,c.def+(c.defBuff||0))}</b>`;
+  const im=c.img?`<img src="${c.img}" style="width:50px;height:50px;object-fit:cover;border-radius:4px;float:right;margin-left:6px;border:1px solid #38bdf8">`:'';
+  const lk=c.targetCard?`<div style="font-size:10px;color:#fbbf24">🔗 Mục tiêu cụ thể: [${c.targetCard}]</div>`:'';
+  $('insp').innerHTML=`<div style="color:#38bdf8;font-weight:700;margin-bottom:3px">🔹 CHI TIẾT THẺ</div>${im}<div style="font-size:12.5px;font-weight:700;color:#facc15">${c.name}</div><div style="font-size:10px;color:#94a3b8">[${c.sys||'BIO'}] • ${c.kind} • ★${c.lv||0}</div>${lk}<div style="margin:3px 0">${st}</div><div style="color:#cbd5e1;font-size:11px">${c.desc||''}</div>`;
+}
+function inspectEnv(){if(envCard)inspect(envCard);else addLog('🌐 Chưa có thẻ Môi trường.');}
+
+function switchTab(t){rightTab=t;['REC','PAS','WIN','LOG'].forEach(x=>$('t'+x[0]+x.slice(1).toLowerCase()).classList.toggle('active',x===t));rRight();}
+function rRight(){
+  if(rightTab==='REC'){
+    $('rBody').innerHTML=recs.map((r,i)=>{
+      const cond=r.mode==='FIELD'?`Sân: ${r.reqCnt}x [${r.reqSys}] (Tổng ★≥${r.reqLv})`:r.mats.join(' + ');
+      return `<div style="background:#151f36;border:1px solid #263554;padding:6px;border-radius:5px"><div style="display:flex;justify-content:space-between;color:#facc15;font-weight:700"><span>${r.type==='LINK'?'🔗':'🧬'} [${r.res}]</span><span><button class="btn b-gold" style="padding:1px 5px;font-size:9px" onclick="openRecModal(${i})">✏️</button> <button class="btn b-red" style="padding:1px 5px;font-size:9px" onclick="recs.splice(${i},1);saveData();rRight()">✕</button></span></div><div style="font-size:9.5px;color:#38bdf8">${r.tag||'Combo'}</div><div style="font-size:10px;color:#94a3b8;margin-top:2px">${cond}</div></div>`;
+    }).join('')||'<i style="color:#64748b">Chưa có công thức.</i>';
+  }else if(rightTab==='PAS'){
+    const tMap={RESONANCE:'✨ Cộng Hưởng',COUNTER:'⚔️ Khắc Chế',EVOLVE:'🧬 Tiến Hóa Link',HIDDEN:'🔮 Nội Tại Ẩn'};
+    $('rBody').innerHTML=passives.map((p,i)=>`<div style="background:#151f36;border:1px solid #7c3aed66;padding:6px;border-radius:5px"><div style="display:flex;justify-content:space-between;color:#c4b5fd;font-weight:700"><span>${tMap[p.type]||p.type}: ${p.name}</span><span><button class="btn b-gold" style="padding:1px 5px;font-size:9px" onclick="openPassiveModal(${i})">✏️</button> <button class="btn b-red" style="padding:1px 5px;font-size:9px" onclick="passives.splice(${i},1);saveData();rRight();rBoard()">✕</button></span></div><div style="font-size:10px;color:#facc15;margin-top:2px">[${p.src}] 🔗 [${p.linkWith||'Bất kỳ'}]</div><div style="font-size:9.5px;color:#94a3b8">Hiệu ứng: ${p.eff} (${p.resCard||p.val})</div></div>`).join('')||'<i style="color:#64748b">Chưa có nội tại ẩn / liên kết.</i>';
+  }else if(rightTab==='WIN'){
+    const zL={FIELD:'Trên Sân',HAND:'Trên Tay',BOTH:'Sân + Tay'};
+    $('rBody').innerHTML=wins.map((w,i)=>`<div style="background:#151f36;border:1px solid #eab30866;padding:6px;border-radius:5px"><div style="display:flex;justify-content:space-between;color:#facc15;font-weight:700"><span>🏆 ${w.name}</span><span><button class="btn b-gold" style="padding:1px 5px;font-size:9px" onclick="openRecModal(null,${i})">✏️</button> <button class="btn b-red" style="padding:1px 5px;font-size:9px" onclick="wins.splice(${i},1);saveData();rRight()">✕</button></span></div><div style="font-size:9.5px;color:#4ade80">Vùng: ${zL[w.zone]||'Trên Sân'} (${w.pieces.length} mảnh)</div><div style="font-size:10.5px;color:#cbd5e1;margin-top:2px">${w.pieces.join(' + ')}</div></div>`).join('')||'<i style="color:#64748b">Chưa có tổ hợp Win.</i>';
+  }else $('rBody').innerHTML=logs.map(l=>`<div style="font-size:10.5px;border-bottom:1px solid #1e293b;padding-bottom:3px;color:#cbd5e1">${l}</div>`).join('');
+}
+function recalc(){
+  const eb=envCard&&envCard.eff==='ENV_BOOST'?(+envCard.effVal||500):0;
+  const pL=pMon.find(c=>c&&!c.fd&&['BUFF_ALL','BUFF_ATK'].includes(c.eff)),pLv=pL?(+pL.effVal||400):0;
+  const aL=aiMon.find(c=>c&&!c.fd&&['BUFF_ALL','BUFF_ATK'].includes(c.eff)),aLv=aL?(+aL.effVal||400):0;
+  const pNames=pMon.filter(c=>c&&!c.fd).map(c=>c.name);
+  const aiNames=aiMon.filter(c=>c&&!c.fd).map(c=>c.name);
+
+  pMon.forEach(c=>{
+    if(!c)return;
+    const sb=c.eff==='BUFF_SELF'?(+c.effVal||300):0;
+    const eo=!envCard||envCard.targetSys==='ALL'||envCard.targetSys===c.sys;
+    const lo=!pL||pL.targetSys==='ALL'||pL.targetSys===c.sys;
+    let herdB=0,pasAtk=0,pasDef=0;c.hasLinkActive=false;
+    pMon.forEach(h=>{if(h&&!h.fd&&h.herdEff==='BUFF_SYS'&&(h.herdSys==='ALL'||h.herdSys===c.sys))herdB+=(+h.herdVal||0);});
+    passives.forEach(p=>{
+      if(p.src!==c.name)return;
+      const condOk=(p.cond==='SAME_FIELD'&&(!p.linkWith||pNames.includes(p.linkWith)))||(p.cond==='OPP_FIELD'&&(!p.linkWith||aiNames.includes(p.linkWith)))||(p.cond==='ENV_ACTIVE'&&envCard&&(!p.linkWith||envCard.name===p.linkWith))||(p.cond==='LOW_LP'&&pLp<=4000);
+      if(!condOk)return;
+      c.hasLinkActive=true;
+      if(p.eff==='BUFF_ATK')pasAtk+=(+p.val||0);
+      if(p.eff==='BUFF_DEF')pasDef+=(+p.val||0);
+    });
+    aiMon.forEach(ac=>{
+      if(!ac||ac.fd)return;
+      passives.forEach(p=>{
+        if(p.src===ac.name&&p.type==='COUNTER'&&(!p.linkWith||p.linkWith===c.name)&&p.eff==='DEBUFF_OPP')pasAtk-=(+p.val||0);
+      });
+    });
+    c.buff=(eo?eb:0)+sb+(lo&&c!==pL?pLv:0)+herdB+pasAtk+(c.perm||0);
+    c.defBuff=pasDef+(c.permDef||0);
+  });
+
+  aiMon.forEach(c=>{
+    if(!c)return;
+    const sb=c.eff==='BUFF_SELF'?(+c.effVal||300):0;
+    let pasAtk=0;
+    passives.forEach(p=>{
+      if(p.src===c.name&&p.type==='COUNTER'&&(!p.linkWith||pNames.includes(p.linkWith))&&p.eff==='BUFF_ATK')pasAtk+=(+p.val||0);
+      if(p.type==='COUNTER'&&pNames.includes(p.src)&&(!p.linkWith||p.linkWith===c.name)&&p.eff==='DEBUFF_OPP')pasAtk-=(+p.val||0);
+    });
+    c.buff=eb+sb+(c!==aL?aLv:0)+pasAtk+(c.perm||0);
+  });
+}
+
+function rHand(){
+  $('hand').innerHTML=hand.map((c,i)=>{
+    const st=['SPELL','TRAP','ENV','EQUIP'].includes(c.kind)?c.kind:`${c.atk}/${c.def}`;
+    const bg=c.img?`background-image:linear-gradient(#0008,#000c),url('${c.img}');background-size:cover;`:'';
+    return `<div class="card ${c.kind} ${sel.includes(i)?'sel':''}" style="${bg}" onclick="toggleSel(${i})"><div>${c.name}</div><div style="color:#facc15">${st}</div></div>`;
+  }).join('');
+}
+function toggleSel(i){sel=sel.includes(i)?sel.filter(x=>x!==i):[...sel,i];if(sel.length)inspect(hand[sel[sel.length-1]]);rHand();}
+
+function rBoard(){
+  recalc();$('pLp').innerText=pLp;$('aiLp').innerText=aiLp;
+  $('winLpTag').innerText=rules.winLp>0?`(Win: ${rules.winLp} LP)`:'';
+  $('btnDiscard').style.display=rules.allowDiscard?'inline-block':'none';
+  $('pGyCnt').innerText=pGy.length;$('aiGyCnt').innerText=aiGy.length;
+  $('envName').innerText=envCard?envCard.name:'CHƯA KÍCH HOẠT';$('pEnvShort').innerText=envCard?envCard.name:'Trống';
+  if(markP!==null&&!pMon[markP])markP=null;
+  if(markAI!==null&&!aiMon[markAI])markAI=null;
+  const draw=(arr,id,who,zone)=>{
+    $(id).innerHTML=arr.map((c,i)=>{
+      if(!c)return `<div class="slot" onclick="clickSlot('${who}','${zone}',${i})">${zone==='MON'?'QUÁI':'P/BẪY'}</div>`;
+      const isMk=(zone==='MON'&&((who==='P'&&markP===i)||(who==='AI'&&markAI===i)));
+      const cls=`card ${c.kind} ${c.pos==='DEF'?'def':''} ${c.fd?'fd':''} ${isMk?'marked':''}`;
+      const bg=!c.fd&&c.img?`background-image:linear-gradient(#0008,#000c),url('${c.img}');background-size:cover;`:'';
+      const mkTag=isMk?'<span class="m-tag">🎯</span>':'';
+      const pasTag=!c.fd&&c.hasLinkActive?'<span class="p-tag">⚡</span>':'';
+      const valTxt=c.pos==='DEF'?`DEF:${Math.max(0,c.def+(c.defBuff||0))}`:`ATK:${Math.max(0,c.atk+(c.buff||0))}`;
+      const txt=c.fd?'ÚP':`${pasTag}${mkTag}${c.name}<br><span style="color:#facc15">${['MON','FLIP','LINK','BOSS'].includes(c.kind)?valTxt:c.kind}</span>`;
+      return `<div class="slot" onclick="clickSlot('${who}','${zone}',${i})"><div class="${cls}" style="${bg}">${txt}</div></div>`;
+    }).join('');
+  };
+  draw(aiSt,'aiStRow','AI','ST');draw(aiMon,'aiMonRow','AI','MON');draw(pMon,'pMonRow','P','MON');draw(pSt,'pStRow','P','ST');
+}
+function showResult(isWin,reason){
+  mode='NONE';stopTimer();
+  $('ebIcon').innerText=isWin?'🏆':'☠️';
+  $('ebTit').innerText=isWin?'ENDGAME':'DOOMSDAY';
+  $('ebTit').style.color=isWin?'#facc15':'#ef4444';
+  $('ebSub').innerText=reason;
+  $('endBanner').style.display='flex';
+  addLog(`${isWin?'🏆 ENDGAME':'☠️ DOOMSDAY'} — ${reason}`);
+}
+
+function checkWin(){
+  if(rules.winLp>0&&pLp>=rules.winLp){showResult(true,`Bạn đạt mốc LP Max (${pLp}/${rules.winLp} LP)!`);return true;}
+  if(rules.winLp>0&&aiLp>=rules.winLp){showResult(false,`AI đạt mốc LP Max (${aiLp}/${rules.winLp} LP)!`);return true;}
+  if(aiLp<=0){showResult(true,'LP đối thủ đã về 0!');return true;}
+  if(pLp<=0){showResult(false,'Bạn đã hết LP!');return true;}
+  const fN=pMon.filter(c=>c&&!c.fd).map(c=>c.name),hN=hand.map(c=>c.name);
+  const w=wins.find(x=>{if(!x.pieces.length)return false;const pool=[...(x.zone==='HAND'?hN:(x.zone==='BOTH'?[...fN,...hN]:fN))];return x.pieces.every(p=>{const i=pool.indexOf(p);if(i===-1)return false;pool.splice(i,1);return true;});});
+  if(w){showResult(true,`Tổ hợp Win [${w.name}]: Đủ bộ ${w.pieces.join(' + ')}!`);return true;}
+  return false;
+}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}$('timerTag').innerText='';}
+function startTimer(){
+  stopTimer();
+  if(mode==='NONE'||!rules.turnTime||rules.turnTime<=0)return;
+  timerSec=rules.turnTime;$('timerTag').innerText=`⏱️ ${timerSec}s`;
+  timerId=setInterval(()=>{
+    if(mode==='NONE')return stopTimer();
+    timerSec--;$('timerTag').innerText=`⏱️ ${timerSec}s`;
+    if(timerSec<=0){stopTimer();addLog('⏰ Hết thời gian lượt! Tự động Go On...');endTurn();}
+  },1000);
+}
+
+function startDuel(m){
+  $('endBanner').style.display='none';
+  mode=m;pLp=rules.lp;aiLp=rules.lp;turn=1;drawnTurn=0;summonTurn=0;fuseTurn=0;envCard=null;markP=null;markAI=null;
+  pMon.fill(null);pSt.fill(null);aiMon.fill(null);aiSt.fill(null);hand=[];pGy=[];aiGy=[];sel=[];
+  for(let i=0;i<rules.startHand;i++)drawCard(true);
+  const base=cards.filter(c=>['MON','FLIP'].includes(c.kind)&&c.lv<=4);
+  if(base.length)aiMon[2]={...base[0],pos:'ATK',fd:false,buff:0,atkDone:false,posChanged:false};
+  rBoard();startTimer();
+  addLog(`⚔️ Bắt đầu ${m==='PRO'?'Đấu AI Pro':'Đấu Tự Do'} (${rules.lp} LP)!`);
+}
+
+function drawCard(silent){
+  if(!silent&&mode==='PRO'&&!rules.noLimit&&drawnTurn>=rules.maxDraw)return addLog(`🚫 Luật Pro: Tối đa ${rules.maxDraw} lá/lượt!`);
+  if(!silent&&rules.maxHand>0&&hand.length>=rules.maxHand)return addLog(`🚫 Giới hạn bài trên tay (${rules.maxHand} lá)!`);
+  const pool=cards.filter(c=>!recs.some(r=>r.res===c.name)),list=pool.length?pool:cards;
+  if(!list.length)return;
+  hand.push({...list[Math.floor(Math.random()*list.length)]});
+  if(!silent)drawnTurn++;
+  rHand();
+  if(!silent){addLog(`🃏 Rút 1 lá (${hand.length}${rules.maxHand>0?'/'+rules.maxHand:''}).`);checkWin();}
+}
+
+function discardSelected(){
+  if(!rules.allowDiscard)return addLog('🚫 Luật hiện tại không cho phép hủy bài xuống Mộ!');
+  if(!sel.length)return addLog('⚠️ Chọn các lá bài trên tay cần hủy xuống Mộ!');
+  const names=sel.map(i=>hand[i].name);
+  sel.sort((a,b)=>b-a).forEach(i=>{pGy.push(hand[i]);hand.splice(i,1);});
+  sel=[];rHand();rBoard();addLog(`🗑️ Đã hủy ${names.length} lá [${names.join(', ')}] xuống Mộ.`);
+}
+function openGraveyardPicker(who, spellName, tgtSys='ALL', customIdx=-1){
+  const list=who==='P'?pGy:aiGy;
+  const mons=list.map((c,i)=>({c,i})).filter(x=>['MON','FLIP','LINK','BOSS'].includes(x.c.kind)&&(tgtSys==='ALL'||x.c.sys===tgtSys));
+  if(!mons.length){addLog(`⚠️ Mộ ${who==='P'?'của bạn':'đối phương'} không có quái vật hệ [${tgtSys}]!`);return false;}
+  $('mBg').style.display='flex';
+  const rows=mons.map(x=>`<div style="background:#090d16;padding:7px;border:1px solid #334155;border-radius:5px;display:flex;justify-content:space-between;align-items:center"><div><b>${x.c.name}</b> <span style="color:#38bdf8">[${x.c.sys}]</span><div style="font-size:10px;color:#facc15">ATK: ${x.c.atk} / DEF: ${x.c.def}</div></div><button class="btn b-green" onclick="confirmRevivePick('${who}',${x.i},'${spellName.replace(/'/g,"\\'")}',${customIdx})">✨ Hồi Sinh</button></div>`).join('');
+  $('mBox').innerHTML=`<h3>⚰️ [${spellName}] — Chọn Quái Từ Mộ ${who==='P'?'Bạn':'Đối Phương'} (Hệ: ${tgtSys})</h3><div style="margin:10px 0;max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:5px">${rows}</div><button class="btn" style="width:100%" onclick="closeModal()">Đóng</button>`;
+  return true;
+}
+
+function confirmRevivePick(who, gyIdx, spellName, handIdx){
+  const s=pMon.findIndex(x=>!x);
+  if(s===-1){closeModal();return addLog('⚠️ Sân quái của bạn đã đầy!');}
+  const list=who==='P'?pGy:aiGy;
+  const picked=list.splice(gyIdx,1)[0];
+  if(!picked)return closeModal();
+  pMon[s]={...picked,pos:'ATK',fd:false,buff:0,atkDone:false,posChanged:false};
+  if(handIdx>-1&&hand[handIdx]){pGy.push(hand[handIdx]);hand.splice(handIdx,1);sel=[];}
+  closeModal();rHand();rBoard();checkWin();
+  addLog(`⚰️ [${spellName}]: Hồi sinh [${picked.name}] từ Mộ ${who==='P'?'Bạn':'Đối Phương'} lên sân!`);
+}
+
+function runEff(eff,name,val,tgt='ALL',tgtCard='',handIdx=-1){
+  const v=+val||0;if(!eff||eff==='NONE')return true;
+  if(eff==='HEAL'){const h=Math.abs(v)||1000;pLp+=h;addLog(`❤️ [${name}]: Hồi ${h} LP!`);return true;}
+  if(eff==='BURN'){const b=Math.abs(v)||800;aiLp=Math.max(0,aiLp-b);addLog(`🔥 [${name}]: Gây ${b} sát thương LP địch!`);return true;}
+  if(eff==='DRAW'){const d=Math.abs(v)||2;for(let i=0;i<d;i++)drawCard(true);addLog(`🃏 [${name}]: Rút hiệu ứng ${d} lá!`);return true;}
+  if(eff==='MILL'){const m=Math.abs(v)||2,pool=cards.filter(c=>!recs.some(r=>r.res===c.name));for(let i=0;i<m&&pool.length;i++)aiGy.push({...pool[Math.floor(Math.random()*pool.length)]});addLog(`🌪️ [${name}]: Hủy ${m} lá từ Bộ bài AI!`);return true;}
+  if(eff==='REVIVE_PICK'){
+    openGraveyardPicker('P',name,tgt,handIdx);return 'PENDING';
+  }
+  if(eff==='REVIVE_OPP_GY'){
+    openGraveyardPicker('AI',name,tgt,handIdx);return 'PENDING';
+  }
+  if(eff==='LINK_TARGET_SPELL'){
+    const pT=markP!==null&&pMon[markP]&&!pMon[markP].fd?pMon[markP]:null;
+    const aT=markAI!==null&&aiMon[markAI]&&!aiMon[markAI].fd?aiMon[markAI]:null;
+    const targetObj=aT||pT||pMon.find(c=>c&&!c.fd&&(!tgtCard||c.name===tgtCard))||aiMon.find(c=>c&&!c.fd&&(!tgtCard||c.name===tgtCard));
+    if(!targetObj){addLog(`⚠️ Hãy đánh dấu 🎯 1 thẻ trên sân${tgtCard?' ('+tgtCard+')':''}!`);return false;}
+    if(tgtCard&&targetObj.name!==tgtCard){addLog(`⚠️ Phép này chỉ tác động lên thẻ cụ thể [${tgtCard}]!`);return false;}
+    targetObj.perm=(targetObj.perm||0)+v;
+    addLog(`🎯 [${name}]: Tác động lên [${targetObj.name}] (${v>=0?'+':''}${v} ATK)!`);return true;
+  }
+  if(eff==='DESTROY'){
+    const t=(markAI!==null&&aiMon[markAI]&&(tgt==='ALL'||aiMon[markAI].sys===tgt)&&(!tgtCard||aiMon[markAI].name===tgtCard))?markAI:aiMon.findIndex(x=>x&&(tgt==='ALL'||x.sys===tgt)&&(!tgtCard||x.name===tgtCard));
+    if(t===-1){addLog('⚠️ Không có quái địch mục tiêu hợp lệ (Hãy bấm đánh dấu 🎯)!');return false;}
+    const dead=aiMon[t];aiGy.push(dead);aiMon[t]=null;if(markAI===t)markAI=null;
+    addLog(`💥 [${name}]: Tiêu diệt mục tiêu 🎯 [${dead.name}]!`);return true;
+  }
+  if(eff==='REVIVE'){
+    const mons=pGy.filter(c=>['MON','FLIP','LINK','BOSS'].includes(c.kind)&&(tgt==='ALL'||c.sys===tgt)).sort((a,b)=>b.atk-a.atk),s=pMon.findIndex(x=>!x);
+    if(!mons.length||s===-1){addLog('⚠️ Mộ trống hoặc sân đầy!');return false;}
+    pGy.splice(pGy.indexOf(mons[0]),1);pMon[s]={...mons[0],pos:'ATK',fd:false,buff:0,atkDone:false,posChanged:false};
+    addLog(`⚰️ [${name}]: Hồi sinh ${mons[0].name}!`);return true;
+  }
+  if(eff==='DEBUFF_ATK'){
+    const t=(markAI!==null&&aiMon[markAI]&&(tgt==='ALL'||aiMon[markAI].sys===tgt))?aiMon[markAI]:aiMon.find(c=>c&&(tgt==='ALL'||c.sys===tgt));
+    if(!t){addLog('⚠️ Không có quái địch đúng hệ!');return false;}
+    const d=Math.abs(v)||500;t.perm=(t.perm||0)-d;addLog(`🧪 [${name}]: Giảm ${d} ATK của [${t.name}]!`);return true;
+  }
+  if(['BUFF_ALL','BUFF_ATK','EQUIP'].includes(eff)){
+    const t=(markP!==null&&pMon[markP]&&!pMon[markP].fd&&(tgt==='ALL'||tgt==='SELF'||pMon[markP].sys===tgt)&&(!tgtCard||pMon[markP].name===tgtCard))?pMon[markP]:pMon.find(c=>c&&!c.fd&&(tgt==='ALL'||tgt==='SELF'||c.sys===tgt)&&(!tgtCard||c.name===tgtCard));
+    if(!t){addLog(`⚠️ Hãy chọn/đánh dấu 🎯 1 quái ngửa (${tgtCard||tgt}) trên sân!`);return false;}
+    const b=v||600;t.perm=(t.perm||0)+b;addLog(`✨ [${name}]: Trang bị/Cường hóa ${b>=0?'+':''}${b} ATK cho 🎯 [${t.name}]!`);return true;
+  }
+  return true;
+}
+function applyHerdEffect(rec){
+  if(!rec||!rec.herdEff||rec.herdEff==='NONE')return;
+  const v=+rec.herdVal||0,sys=rec.reqSys||'ALL';
+  const sameCnt=pMon.filter(c=>c&&!c.fd&&(sys==='ALL'||c.sys===sys)).length;
+  if(rec.herdEff==='HEAL_HERD'){const h=v*sameCnt;pLp+=h;addLog(`🌿 Quần thể [${rec.tag}]: Hồi ${h} LP!`);}
+  else if(rec.herdEff==='BURN_HERD'){const b=v*sameCnt;aiLp=Math.max(0,aiLp-b);addLog(`☣️ Quần thể [${rec.tag}]: Gây ${b} sát thương!`);}
+  else if(rec.herdEff==='DEBUFF_ENEMY'){aiMon.forEach(c=>{if(c)c.perm=(c.perm||0)-Math.abs(v);});addLog(`🧪 Quần thể [${rec.tag}]: Giảm ${Math.abs(v)} ATK toàn bộ quái địch!`);}
+}
+
+function togglePos(){
+  if(markP===null||!pMon[markP])return addLog('⚠️ Hãy bấm đánh dấu 🎯 1 quái của bạn trên sân trước!');
+  const c=pMon[markP];
+  if(c.fd){c.fd=false;c.pos='ATK';c.posChanged=true;addLog(`🔄 Lật ngửa [${c.name}] sang thế Công!`);rBoard();return;}
+  if(c.kind==='LINK')return addLog('🚫 Quái LINK không thể chuyển sang thế Thủ!');
+  if(c.posChanged)return addLog('⚠️ Quái này đã đổi thế trong lượt này!');
+  c.pos=c.pos==='ATK'?'DEF':'ATK';
+  c.posChanged=true;
+  addLog(`🔄 Xoay [${c.name}] sang thế ${c.pos==='ATK'?'⚔️ TẤN CÔNG':'🛡️ PHÒNG THỦ'}!`);
+  rBoard();
+}
+
+function triggerFieldLink(){
+  const idx=(markP!==null&&pMon[markP]&&!pMon[markP].fd)?markP:pMon.findIndex(c=>c&&!c.fd&&c.hasLinkActive);
+  if(idx===-1)return addLog('⚠️ Không có quái nào đủ điều kiện kích hoạt Nội tại / Tiến hóa Link!');
+  const c=pMon[idx];
+  const pNames=pMon.filter(x=>x&&!x.fd).map(x=>x.name);
+  const aiNames=aiMon.filter(x=>x&&!x.fd).map(x=>x.name);
+  const pas=passives.find(p=>p.src===c.name&&((p.cond==='SAME_FIELD'&&(!p.linkWith||pNames.includes(p.linkWith)))||(p.cond==='OPP_FIELD'&&(!p.linkWith||aiNames.includes(p.linkWith)))||(p.cond==='ENV_ACTIVE'&&envCard)||(p.cond==='LOW_LP'&&pLp<=4000)));
+  if(!pas)return addLog(`⚠️ [${c.name}] chưa thỏa điều kiện kích hoạt nội tại ẩn!`);
+
+  if(pas.eff==='EVOLVE_CARD'&&pas.resCard){
+    const evo=cards.find(x=>x.name===pas.resCard);
+    if(!evo)return addLog(`⚠️ Không tìm thấy thẻ tiến hóa [${pas.resCard}]!`);
+    pGy.push(c);
+    pMon[idx]={...evo,pos:'ATK',fd:false,buff:0,atkDone:false,posChanged:false};
+    addLog(`🧬 TIẾN HÓA LINK [${pas.name}]: [${c.name}] tiến hóa thành [${evo.name}]!`);
+    rBoard();return checkWin();
+  }
+  if(pas.eff==='DESTROY_LINK'){
+    const t=(markAI!==null&&aiMon[markAI])?markAI:aiMon.findIndex(x=>x);
+    if(t===-1)return addLog('⚠️ Không có quái địch để tiêu diệt!');
+    const dead=aiMon[t];aiGy.push(dead);aiMon[t]=null;if(markAI===t)markAI=null;
+    addLog(`⚡ KÍCH HOẠT [${pas.name}]: Tiêu diệt [${dead.name}]!`);
+    rBoard();return checkWin();
+  }
+  if(pas.eff==='HEAL_LP'){pLp+=(+pas.val||1000);addLog(`⚡ KÍCH HOẠT [${pas.name}]: Hồi ${pas.val||1000} LP!`);rBoard();return checkWin();}
+  if(pas.eff==='BURN_LP'){aiLp=Math.max(0,aiLp-(+pas.val||1000));addLog(`⚡ KÍCH HOẠT [${pas.name}]: Gây ${pas.val||1000} sát thương LP địch!`);rBoard();return checkWin();}
+  addLog(`✨ Nội tại [${pas.name}] của [${c.name}] đang tự động cộng hưởng chỉ số trên sân!`);
+}
+
+function doNormal(pos){
+  if(sel.length!==1)return addLog('⚠️ Chọn đúng 1 lá bài trên tay!');
+  const raw=hand[sel[0]];if(!['MON','FLIP','LINK','BOSS'].includes(raw.kind))return addLog('⚠️ Không phải Quái vật!');
+  if(mode==='PRO'&&!rules.noLimit&&summonTurn>=rules.maxSummon)return addLog(`🚫 Luật Pro: Tối đa ${rules.maxSummon} lần triệu hồi thường/lượt!`);
+  const idx=pMon.findIndex(x=>!x);if(idx===-1)return addLog('⚠️ Sân quái đã đầy!');
+  pMon[idx]={...raw,pos:pos==='SET'?'DEF':'ATK',fd:(pos==='SET'),buff:0,atkDone:false,posChanged:true};
+  hand.splice(sel[0],1);sel=[];
+  if(mode==='PRO'&&!rules.noLimit)summonTurn++;
+  addLog(`Triệu hồi ${raw.name}!`);
+  if(pos!=='SET'&&['DESTROY','HEAL','BURN','DRAW','MILL','DEBUFF_ATK'].includes(raw.eff))runEff(raw.eff,raw.name,raw.effVal,raw.targetSys,raw.targetCard);
+  rHand();rBoard();checkWin();
+}
+const doFuse=()=>fuseOrLink('FUSE'),doLink=()=>fuseOrLink('LINK');
+function fuseOrLink(type){
+  if(type==='FUSE'&&mode==='PRO'&&!rules.noLimit&&fuseTurn>=rules.maxFuse)return addLog(`🚫 Luật Pro: Tối đa ${rules.maxFuse} lần Dung hợp/lượt!`);
+  if(sel.length>=2){
+    const names=sel.map(i=>hand[i].name);
+    const f=recs.find(r=>r.type===type&&r.mode!=='FIELD'&&r.mats.length===names.length&&r.mats.every(x=>names.includes(x)));
+    if(f){
+      const res=cards.find(c=>c.name===f.res);if(!res)return addLog('⚠️ Không tìm thấy thẻ kết quả!');
+      sel.sort((a,b)=>b-a).forEach(i=>{pGy.push(hand[i]);hand.splice(i,1);});sel=[];
+      const idx=pMon.findIndex(x=>!x);if(idx===-1)return addLog('⚠️ Sân quái đã đầy!');
+      pMon[idx]={...res,pos:'ATK',fd:false,buff:0,atkDone:false,posChanged:true,herdEff:f.herdEff,herdVal:f.herdVal,herdSys:f.reqSys};
+      if(type==='FUSE'&&mode==='PRO'&&!rules.noLimit)fuseTurn++;
+      addLog(`${type==='LINK'?'🔗 LINK':'🧬 '+(f.tag||'DUNG HỢP').toUpperCase()}: ${res.name}!`);
+      applyHerdEffect(f);
+      if(['DESTROY','HEAL','BURN','DRAW','MILL','DEBUFF_ATK'].includes(res.eff))runEff(res.eff,res.name,res.effVal,res.targetSys,res.targetCard);
+      inspect(res);rHand();rBoard();return checkWin();
+    }
+  }
+  const fieldMons=pMon.map((c,i)=>c&&!c.fd?{c,i}:null).filter(Boolean);
+  const fField=recs.find(r=>{
+    if(r.type!==type||r.mode!=='FIELD')return false;
+    const matched=fieldMons.filter(x=>r.reqSys==='ALL'||x.c.sys===r.reqSys);
+    const sumLv=matched.reduce((s,x)=>s+(+x.c.lv||0),0);
+    return matched.length>=(r.reqCnt||2)&&sumLv>=(r.reqLv||0);
+  });
+  if(fField){
+    const res=cards.find(c=>c.name===fField.res);if(!res)return addLog('⚠️ Không tìm thấy thẻ kết quả!');
+    const used=fieldMons.filter(x=>fField.reqSys==='ALL'||x.c.sys===fField.reqSys).slice(0,fField.reqCnt||2);
+    used.forEach(u=>{pGy.push(pMon[u.i]);pMon[u.i]=null;if(markP===u.i)markP=null;});
+    const idx=pMon.findIndex(x=>!x);
+    pMon[idx]={...res,pos:'ATK',fd:false,buff:0,atkDone:false,posChanged:true,herdEff:fField.herdEff,herdVal:fField.herdVal,herdSys:fField.reqSys};
+    if(type==='FUSE'&&mode==='PRO'&&!rules.noLimit)fuseTurn++;
+    addLog(`🔗 ${fField.tag||'LINK QUẦN THỂ'}: ${res.name}!`);
+    applyHerdEffect(fField);
+    if(['DESTROY','HEAL','BURN','DRAW','MILL','DEBUFF_ATK'].includes(res.eff))runEff(res.eff,res.name,res.effVal,res.targetSys,res.targetCard);
+    inspect(res);rHand();rBoard();return checkWin();
+  }
+  addLog(`❌ Chưa đủ nguyên liệu trên tay hoặc quái trên sân để ${type==='LINK'?'Link':'Dung hợp'}!`);
+}
+function doSpellTrap(){
+  if(sel.length!==1)return addLog('⚠️ Chọn 1 thẻ Phép/Trang bị/Bẫy/Môi trường!');
+  const handIdx=sel[0],raw=hand[handIdx];
+  if(raw.kind==='ENV'){if(envCard)pGy.push(envCard);envCard={...raw};hand.splice(handIdx,1);sel=[];addLog(`🌐 Kích hoạt Môi trường: [${raw.name}]!`);}
+  else if(['SPELL','EQUIP'].includes(raw.kind)){
+    const defEff=raw.kind==='EQUIP'?'EQUIP':'BUFF_ALL';
+    const res=runEff(raw.eff&&raw.eff!=='NONE'?raw.eff:defEff,raw.name,raw.effVal||500,raw.targetSys,raw.targetCard,handIdx);
+    if(res==='PENDING')return;
+    if(!res)return;
+    pGy.push(raw);hand.splice(handIdx,1);sel=[];
+  }else if(raw.kind==='TRAP'){const s=pSt.findIndex(x=>!x);if(s===-1)return addLog('⚠️ Hàng P/Bẫy đầy!');pSt[s]={...raw,fd:true};hand.splice(handIdx,1);sel=[];addLog(`🪤 Đã úp bẫy [${raw.name}]!`);}
+  else return addLog('⚠️ Không phải Phép/Equip/Bẫy/Môi trường!');
+  rHand();rBoard();checkWin();
+}
+
+function clickSlot(who,zone,idx){
+  const c=(who==='P'?(zone==='MON'?pMon:pSt):(zone==='MON'?aiMon:aiSt))[idx];if(!c)return;
+  if(who==='AI'){
+    if(c.fd)return addLog('❓ Thẻ đối thủ đang úp!');
+    markAI=(markAI===idx)?null:idx;inspect(c);rBoard();
+    return addLog(markAI!==null?`🎯 Đã đánh dấu mục tiêu địch: [${c.name}]!`:`Đã bỏ đánh dấu [${c.name}].`);
+  }
+  inspect(c);
+  if(zone==='MON'){
+    if(c.fd){
+      c.fd=false;c.pos='ATK';addLog(`🔄 Lật ngửa [${c.name}]!`);
+      runEff(c.eff&&c.eff!=='NONE'?c.eff:(c.kind==='FLIP'?'DESTROY':'NONE'),c.name,c.effVal,c.targetSys,c.targetCard);
+      rBoard();checkWin();
+    }else{
+      markP=(markP===idx)?null:idx;rBoard();
+      addLog(markP!==null?`🎯 Đã đánh dấu quái phe ta: [${c.name}]!`:`Đã bỏ đánh dấu [${c.name}].`);
+    }
+  }
+}
+
+function doAttackBtn(){
+  const idx=(markP!==null&&pMon[markP]&&!pMon[markP].fd&&pMon[markP].pos==='ATK'&&!pMon[markP].atkDone)?markP:pMon.findIndex(c=>c&&!c.fd&&c.pos==='ATK'&&!c.atkDone);
+  if(idx===-1)return addLog('⚠️ Không có quái ngửa thế công nào chưa tấn công!');
+  attackWith(idx);
+}
+
+function attackWith(idx){
+  if(mode==='NONE')return addLog('💡 Bật [⚔️ Đấu Tự Do] hoặc [🏆 Đấu AI Pro] để chiến đấu!');
+  const a=pMon[idx];if(!a)return;
+  if(mode==='PRO'&&turn===1)return addLog('🚫 Luật Pro: Không tấn công lượt 1!');
+  const trap=aiSt.findIndex(c=>c&&c.eff==='TRAP_KILL');
+  if(trap!==-1){aiGy.push(aiSt[trap]);aiSt[trap]=null;pGy.push(a);pMon[idx]=null;if(markP===idx)markP=null;rBoard();return addLog('🪤 AI kích hoạt bẫy tiêu diệt quái của bạn!');}
+  a.atkDone=true;
+  const aPow=Math.max(0,a.atk+(a.buff||0));
+  const t=(markAI!==null&&aiMon[markAI])?markAI:aiMon.findIndex(x=>x!==null);
+  if(t===-1){
+    aiLp=Math.max(0,aiLp-aPow);addLog(`💥 ${a.name} tấn công trực tiếp! AI mất ${aPow} LP.`);
+  }else{
+    const d=aiMon[t],dPow=d.pos==='ATK'?Math.max(0,d.atk+(d.buff||0)):Math.max(0,d.def+(d.defBuff||0));
+    if(aPow>dPow){aiGy.push(d);aiMon[t]=null;if(markAI===t)markAI=null;if(d.pos==='ATK')aiLp=Math.max(0,aiLp-(aPow-dPow));addLog(`⚔️ ${a.name} hạ gục mục tiêu 🎯 [${d.name}]!`);}
+    else if(aPow<dPow&&d.pos==='ATK'){pGy.push(a);pMon[idx]=null;if(markP===idx)markP=null;pLp=Math.max(0,pLp-(dPow-aPow));addLog(`🛡️ ${a.name} bị phản đòn! Mất ${dPow-aPow} LP.`);}
+    else addLog('⚖️ Hai bên ngang sức!');
+  }
+  rBoard();checkWin();
+}
+function endTurn(){
+  if(mode==='NONE')return addLog('💡 Bật chế độ đấu trước!');
+  stopTimer();sel=[];rHand();addLog('🚀 GO ON! Chuyển lượt sang AI xử lý...');
+  setTimeout(()=>{
+    const pool=cards.filter(c=>!recs.some(r=>r.res===c.name));
+    let pick=pool[Math.floor(Math.random()*pool.length)];
+    if(rules.ai==='HARD'){const top=pool.filter(c=>['MON','LINK','BOSS'].includes(c.kind)).sort((a,b)=>b.atk-a.atk)[0];if(top&&Math.random()<0.65)pick=top;}
+    if(pick){if(['TRAP','SPELL','EQUIP'].includes(pick.kind)){const s=aiSt.findIndex(x=>!x);if(s!==-1)aiSt[s]={...pick,fd:true};}else{const m=aiMon.findIndex(x=>!x);if(m!==-1)aiMon[m]={...pick,pos:'ATK',fd:false,buff:0,atkDone:false};}}
+    rBoard();
+    setTimeout(()=>{
+      const pTrap=pSt.findIndex(c=>c&&c.eff==='TRAP_KILL');
+      for(let i=0;i<5;i++){
+        const a=aiMon[i];if(!a||a.pos!=='ATK')continue;
+        if(pTrap!==-1){pGy.push(pSt[pTrap]);pSt[pTrap]=null;aiGy.push(a);aiMon[i]=null;addLog('🪤 Bẫy của bạn tiêu diệt quái AI!');break;}
+        const aPow=Math.max(0,a.atk+(a.buff||0)),t=pMon.findIndex(x=>x!==null);
+        if(t===-1)pLp=Math.max(0,pLp-aPow);
+        else{const d=pMon[t],dPow=d.pos==='ATK'?Math.max(0,d.atk+(d.buff||0)):Math.max(0,d.def+(d.defBuff||0));if(aPow>dPow){pGy.push(d);pMon[t]=null;if(d.pos==='ATK')pLp=Math.max(0,pLp-(aPow-dPow));}}
+      }
+      turn++;drawnTurn=0;summonTurn=0;fuseTurn=0;
+      pMon.forEach(c=>{if(c){c.atkDone=false;c.posChanged=false;}});
+      drawCard(true);rBoard();
+      if(!checkWin()){startTimer();addLog(`🔔 Lượt ${turn}: Lượt của bạn!`);}
+    },450);
+  },450);
+}
+function closeModal(){$('mBg').style.display='none';}
+
+function openCardForm(id){
+  const c=id?cards.find(x=>x.id===id):null;$('mBg').style.display='flex';
+  $('mBox').innerHTML=`<h3>${c?'✏️ Sửa Thẻ: '+c.name:'➕ Tạo Thẻ Sinh Học Mới'}</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0">
+    <div><span class="lbl">Tên thẻ:</span><input id="mName" style="width:100%" value="${c?c.name:''}"></div>
+    <div><span class="lbl">Mã Code:</span><input id="mCode" style="width:100%" value="${c&&c.code?c.code:'BIO-'+(cards.length+1)}"></div>
+    <div><span class="lbl">Hệ / Chủng tộc:</span><select id="mSys" style="width:100%">${['VIRUS','VI KHUẨN','KÝ SINH TRÙNG','VACCINE','KHÁNG SINH','BỆNH LÝ','MIỄN DỊCH','MÔI TRƯỜNG','PHÉP','TRAP'].map(s=>`<option ${c&&c.sys===s?'selected':''}>${s}</option>`).join('')}</select></div>
+    <div><span class="lbl">Loại thẻ:</span><select id="mKind" style="width:100%">${['MON','FLIP','LINK','BOSS','EQUIP','SPELL','TRAP','ENV'].map(k=>`<option ${c&&c.kind===k?'selected':''}>${k}</option>`).join('')}</select></div>
+    <div><span class="lbl">Cấp / Sao (1-12):</span><input id="mLv" type="number" style="width:100%" value="${c?c.lv:4}"></div>
+    <div><span class="lbl">Mũi tên Link:</span><input id="mArrow" style="width:100%" value="${c&&c.linkArrows?c.linkArrows:''}"></div>
+    <div><span class="lbl">Độc lực (ATK):</span><input id="mAtk" type="number" step="100" style="width:100%" value="${c?c.atk:1600}"></div>
+    <div><span class="lbl">Đề kháng (DEF):</span><input id="mDef" type="number" step="100" style="width:100%" value="${c?c.def:1200}"></div>
+    <div><span class="lbl">Hiệu ứng:</span><select id="mEff" style="width:100%">${[['NONE','Không có'],['BUFF_SELF','Tự tăng ATK'],['BUFF_ALL','Tăng ATK toàn sân/hệ'],['DEBUFF_ATK','Giảm ATK địch'],['EQUIP','Trang bị +/- ATK mục tiêu 🎯'],['LINK_TARGET_SPELL','Phép tác động thẻ cụ thể/Link 🎯'],['DESTROY','Tiêu diệt quái mục tiêu 🎯'],['MILL','Hủy bài Bộ bài địch'],['HEAL','Hồi phục LP'],['BURN','Sát thương LP địch'],['REVIVE','Hồi sinh quái mạnh nhất Mộ bạn'],['REVIVE_PICK','Mở Mộ bạn chọn Hồi sinh'],['REVIVE_OPP_GY','Mở Mộ địch chọn Hồi sinh'],['DRAW','Rút thêm bài'],['TRAP_KILL','Bẫy phản đòn'],['ENV_BOOST','Môi trường tăng ATK']].map(([v,l])=>`<option value="${v}" ${c&&c.eff===v?'selected':''}>${l}</option>`).join('')}</select></div>
+    <div><span class="lbl">Chỉ số hiệu ứng (+/-):</span><input id="mEffVal" type="number" style="width:100%" value="${c&&c.effVal!==undefined?c.effVal:500}"></div>
+    <div><span class="lbl">Hệ mục tiêu:</span><select id="mTarget" style="width:100%">${['ALL','VIRUS','VI KHUẨN','KÝ SINH TRÙNG','VACCINE','KHÁNG SINH','BỆNH LÝ','MIỄN DỊCH'].map(t=>`<option value="${t}" ${c&&c.targetSys===t?'selected':''}>${t}</option>`).join('')}</select></div>
+    <div><span class="lbl">Thẻ mục tiêu cụ thể (Link/Phép):</span><input id="mTargetCard" list="dlCards" style="width:100%" value="${c&&c.targetCard?c.targetCard:''}" placeholder="Để trống nếu chọn tự do..."></div>
+    <div><span class="lbl">Tải ảnh thẻ:</span><input type="file" accept="image/*" style="width:100%;font-size:10px" onchange="readImg(this)"></div>
+    <div><span class="lbl">Link ảnh thẻ:</span><input id="mImg" style="width:100%" value="${c&&c.img?c.img:''}" placeholder="https://..."></div>
+    <div style="grid-column:span 2"><textarea id="mDesc" rows="2" style="width:100%" placeholder="Mô tả kỹ năng...">${c?c.desc:''}</textarea></div>
+  </div>
+  <div style="display:flex;gap:6px"><button class="btn b-green" style="flex:2" onclick="commitCard(${id||'null'})">💾 Lưu Thẻ</button><button class="btn" onclick="closeModal()">Hủy</button></div>`;
+}
+function readImg(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{$('mImg').value=e.target.result;};r.readAsDataURL(f);}
+function commitCard(id){
+  const n=$('mName').value.trim().toUpperCase();if(!n)return alert('Nhập tên thẻ!');
+  const o={id:id||Date.now(),code:$('mCode').value.trim().toUpperCase()||'BIO',name:n,sys:$('mSys').value,kind:$('mKind').value,lv:+$('mLv').value||0,linkArrows:$('mArrow').value.trim(),atk:+$('mAtk').value||0,def:+$('mDef').value||0,eff:$('mEff').value,effVal:+$('mEffVal').value||0,targetSys:$('mTarget').value,targetCard:$('mTargetCard').value.trim().toUpperCase(),img:$('mImg').value.trim(),desc:$('mDesc').value.trim()};
+  if(id){const i=cards.findIndex(x=>x.id===id);if(i!==-1)cards[i]=o;}else cards.push(o);
+  saveData();rLib();inspect(o);closeModal();
+}
+function openRecModal(editRecIdx=null, editWinIdx=null){
+  const r=editRecIdx!==null?recs[editRecIdx]:null;
+  const w=editWinIdx!==null?wins[editWinIdx]:null;
+  $('mBg').style.display='flex';
+  $('mBox').innerHTML=`<h3>${r?'✏️ Sửa Công Thức':(w?'✏️ Sửa Tổ Hợp Win':'🔗 Thêm Công Thức & Tổ Hợp Win')}</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0">
+    <div><span class="lbl">Loại Triệu Hồi:</span><select id="rType" style="width:100%"><option value="FUSE" ${r&&r.type==='FUSE'?'selected':''}>🧬 Dung Hợp</option><option value="LINK" ${r&&r.type==='LINK'?'selected':''}>🔗 Triệu Hồi Link</option></select></div>
+    <div><span class="lbl">Kiểu Kết Hợp:</span><select id="rMode" style="width:100%"><option value="HAND" ${r&&r.mode==='HAND'?'selected':''}>🃏 Theo Tên Bài Trên Tay</option><option value="FIELD" ${r&&r.mode==='FIELD'?'selected':''}>🏟️ Theo Hệ &amp; Sao Trên Sân</option></select></div>
+    <div><span class="lbl">Nhóm Combo:</span><input id="rTag" style="width:100%" value="${r?r.tag:'Link Quần Thể / Vaccine'}"></div>
+    <div><span class="lbl">Thẻ kết quả *:</span><input id="rRes" list="dlCards" style="width:100%" value="${r?r.res:''}" placeholder="Chọn thẻ kết quả..."></div>
+    <div><span class="lbl">Hệ yêu cầu (Sân):</span><select id="rReqSys" style="width:100%">${['ALL','VIRUS','VI KHUẨN','KÝ SINH TRÙNG','VACCINE','KHÁNG SINH','BỆNH LÝ','MIỄN DỊCH'].map(s=>`<option ${r&&r.reqSys===s?'selected':''}>${s}</option>`).join('')}</select></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+      <div><span class="lbl">Số quái:</span><input id="rReqCnt" type="number" min="2" max="5" value="${r?r.reqCnt:2}" style="width:100%"></div>
+      <div><span class="lbl">Tổng ★ ≥:</span><input id="rReqLv" type="number" min="0" max="40" value="${r?r.reqLv:4}" style="width:100%"></div>
+    </div>
+    <div><span class="lbl">Hiệu ứng Quần thể:</span><select id="rHerdEff" style="width:100%">${[['NONE','Không có'],['BUFF_SYS','Tăng ATK toàn hệ trên sân'],['HEAL_HERD','Hồi LP theo số quái cùng hệ'],['BURN_HERD','Trừ LP địch theo số quái cùng hệ'],['DEBUFF_ENEMY','Giảm ATK toàn bộ quái địch']].map(([v,l])=>`<option value="${v}" ${r&&r.herdEff===v?'selected':''}>${l}</option>`).join('')}</select></div>
+    <div><span class="lbl">Chỉ số Quần thể:</span><input id="rHerdVal" type="number" step="100" value="${r?r.herdVal:400}" style="width:100%"></div>
+    <input id="rM1" list="dlCards" value="${r&&r.mats[0]?r.mats[0]:''}" placeholder="Nguyên liệu tay 1">
+    <input id="rM2" list="dlCards" value="${r&&r.mats[1]?r.mats[1]:''}" placeholder="Nguyên liệu tay 2">
+    <input id="rM3" list="dlCards" value="${r&&r.mats[2]?r.mats[2]:''}" placeholder="Nguyên liệu tay 3">
+    <input id="rM4" list="dlCards" value="${r&&r.mats[3]?r.mats[3]:''}" placeholder="Nguyên liệu tay 4">
+    <input id="rM5" list="dlCards" value="${r&&r.mats[4]?r.mats[4]:''}" placeholder="Nguyên liệu tay 5" style="grid-column:span 2">
+    <button class="btn b-purp" style="grid-column:span 2" onclick="saveNewRec(${editRecIdx!==null?editRecIdx:'null'})">${r?'💾 Cập Nhật Công Thức':'➕ Lưu Công Thức'}</button>
+  </div><hr style="border-color:#334155;margin:8px 0">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+    <input id="wName" value="${w?w.name:''}" placeholder="Tên Tổ Hợp Win *">
+    <select id="wZone">
+      <option value="FIELD" ${w&&w.zone==='FIELD'?'selected':''}>🏟️ Các mảnh trên Sân</option>
+      <option value="HAND" ${w&&w.zone==='HAND'?'selected':''}>🃏 Các mảnh trên Tay</option>
+      <option value="BOTH" ${w&&w.zone==='BOTH'?'selected':''}>⚡ Kết hợp Sân + Tay</option>
+    </select>
+    <input id="wP1" list="dlCards" value="${w&&w.pieces[0]?w.pieces[0]:''}" placeholder="Mảnh thẻ 1 *">
+    <input id="wP2" list="dlCards" value="${w&&w.pieces[1]?w.pieces[1]:''}" placeholder="Mảnh thẻ 2 *">
+    <input id="wP3" list="dlCards" value="${w&&w.pieces[2]?w.pieces[2]:''}" placeholder="Mảnh thẻ 3">
+    <input id="wP4" list="dlCards" value="${w&&w.pieces[3]?w.pieces[3]:''}" placeholder="Mảnh thẻ 4">
+    <input id="wP5" list="dlCards" value="${w&&w.pieces[4]?w.pieces[4]:''}" placeholder="Mảnh thẻ 5" style="grid-column:span 2">
+    <button class="btn b-gold" style="grid-column:span 2" onclick="saveNewWin(${editWinIdx!==null?editWinIdx:'null'})">${w?'💾 Cập Nhật Tổ Hợp Win':'🏆 Lưu Tổ Hợp Win'}</button>
+  </div>`;
+}
+function openPassiveModal(editIdx=null){
+  const p=editIdx!==null?passives[editIdx]:null;
+  $('mBg').style.display='flex';
+  $('mBox').innerHTML=`<h3>${p?'✏️ Sửa Nội Tại / Liên Kết':'⚡ Thêm Nội Tại Ẩn & Liên Kết Thẻ Cụ Thể'}</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0">
+    <div><span class="lbl">Tên hiệu ứng *:</span><input id="pName" style="width:100%" value="${p?p.name:''}" placeholder="VD: Cộng hưởng độc lực"></div>
+    <div><span class="lbl">Loại liên kết:</span><select id="pType" style="width:100%">
+      <option value="RESONANCE" ${p&&p.type==='RESONANCE'?'selected':''}>✨ Cộng Hưởng Link</option>
+      <option value="COUNTER" ${p&&p.type==='COUNTER'?'selected':''}>⚔️ Khắc Chế Mục Tiêu</option>
+      <option value="EVOLVE" ${p&&p.type==='EVOLVE'?'selected':''}>🧬 Tiến Hóa Link</option>
+      <option value="HIDDEN" ${p&&p.type==='HIDDEN'?'selected':''}>🔮 Điều Kiện Nội Tại Ẩn</option>
+    </select></div>
+    <div><span class="lbl">Thẻ sở hữu *:</span><input id="pSrc" list="dlCards" style="width:100%" value="${p?p.src:''}" placeholder="Tên thẻ chính..."></div>
+    <div><span class="lbl">Liên kết với thẻ cụ thể:</span><input id="pLink" list="dlCards" style="width:100%" value="${p?p.linkWith:''}" placeholder="Để trống nếu tự kích..."></div>
+    <div><span class="lbl">Điều kiện kích hoạt:</span><select id="pCond" style="width:100%">
+      <option value="SAME_FIELD" ${p&&p.cond==='SAME_FIELD'?'selected':''}>Cùng có mặt trên sân bạn</option>
+      <option value="OPP_FIELD" ${p&&p.cond==='OPP_FIELD'?'selected':''}>Thẻ liên kết ở sân đối phương</option>
+      <option value="ENV_ACTIVE" ${p&&p.cond==='ENV_ACTIVE'?'selected':''}>Khi có thẻ Môi trường kích hoạt</option>
+      <option value="LOW_LP" ${p&&p.cond==='LOW_LP'?'selected':''}>Khi LP của bạn ≤ 4000</option>
+    </select></div>
+    <div><span class="lbl">Tác động hiệu ứng:</span><select id="pEff" style="width:100%">
+      <option value="BUFF_ATK" ${p&&p.eff==='BUFF_ATK'?'selected':''}>Tăng ATK bản thân</option>
+      <option value="BUFF_DEF" ${p&&p.eff==='BUFF_DEF'?'selected':''}>Tăng DEF bản thân</option>
+      <option value="DEBUFF_OPP" ${p&&p.eff==='DEBUFF_OPP'?'selected':''}>Giảm ATK thẻ khắc chế địch</option>
+      <option value="EVOLVE_CARD" ${p&&p.eff==='EVOLVE_CARD'?'selected':''}>Tiến hóa thành thẻ mới (Bấm ⚡)</option>
+      <option value="DESTROY_LINK" ${p&&p.eff==='DESTROY_LINK'?'selected':''}>Tiêu diệt 1 quái địch (Bấm ⚡)</option>
+      <option value="HEAL_LP" ${p&&p.eff==='HEAL_LP'?'selected':''}>Hồi phục LP (Bấm ⚡)</option>
+      <option value="BURN_LP" ${p&&p.eff==='BURN_LP'?'selected':''}>Gây sát thương LP địch (Bấm ⚡)</option>
+    </select></div>
+    <div><span class="lbl">Chỉ số (+/-):</span><input id="pVal" type="number" step="100" style="width:100%" value="${p?p.val:600}"></div>
+    <div><span class="lbl">Thẻ Tiến Hóa (Nếu chọn Tiến hóa):</span><input id="pResCard" list="dlCards" style="width:100%" value="${p?p.resCard:''}" placeholder="Tên thẻ tiến hóa..."></div>
+  </div>
+  <div style="display:flex;gap:6px"><button class="btn b-teal" style="flex:2" onclick="savePassive(${editIdx!==null?editIdx:'null'})">💾 Lưu Nội Tại / Liên Kết</button><button class="btn" onclick="closeModal()">Hủy</button></div>`;
+}
+
+function savePassive(editIdx){
+  const name=$('pName').value.trim().toUpperCase(),src=$('pSrc').value.trim().toUpperCase();
+  if(!name||!src)return alert('Nhập Tên hiệu ứng và Thẻ sở hữu!');
+  const obj={name,type:$('pType').value,src,linkWith:$('pLink').value.trim().toUpperCase(),cond:$('pCond').value,eff:$('pEff').value,val:+$('pVal').value||0,resCard:$('pResCard').value.trim().toUpperCase()};
+  if(editIdx!==null)passives[editIdx]=obj;else passives.push(obj);
+  saveData();switchTab('PAS');rBoard();closeModal();addLog(`⚡ Đã lưu nội tại [${name}]!`);
+}
+function openModal(type){
+  $('mBg').style.display='flex';
+  if(type==='ruleModal'){
+    $('mBox').innerHTML=`<h3>⚙️ Tùy Chỉnh Luật Đấu Chuyên Nghiệp &amp; AI</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0">
+      <div><span class="lbl">❤️ LP khởi đầu:</span><input id="rLp" type="number" step="500" style="width:100%" value="${rules.lp}"></div>
+      <div><span class="lbl">🌟 LP Max Win (0 = Tắt):</span><input id="rWinLp" type="number" step="1000" style="width:100%" value="${rules.winLp||0}"></div>
+      <div><span class="lbl">🃏 Bài rút đầu ván:</span><input id="rHand" type="number" min="3" max="10" style="width:100%" value="${rules.startHand}"></div>
+      <div><span class="lbl">🖐️ Giới hạn bài trên tay (0=∞):</span><input id="rMaxHand" type="number" min="0" max="15" style="width:100%" value="${rules.maxHand||0}"></div>
+      <div><span class="lbl">📥 Rút bài / lượt (Pro):</span><input id="rMaxDraw" type="number" min="1" max="10" style="width:100%" value="${rules.maxDraw||1}"></div>
+      <div><span class="lbl">⏱️ Thời gian 1 lượt (giây, 0=∞):</span><input id="rTime" type="number" min="0" max="300" step="5" style="width:100%" value="${rules.turnTime||0}"></div>
+      <div><span class="lbl">⚔️ Triệu hồi thường / lượt:</span><input id="rMaxSum" type="number" min="1" max="10" style="width:100%" value="${rules.maxSummon||1}"></div>
+      <div><span class="lbl">🧬 Dung hợp / lượt (Link ∞):</span><input id="rMaxFuse" type="number" min="1" max="10" style="width:100%" value="${rules.maxFuse||1}"></div>
+      <div><span class="lbl">🤖 Độ khó AI:</span><select id="rAi" style="width:100%"><option value="EASY" ${rules.ai==='EASY'?'selected':''}>Dễ (Ngẫu nhiên)</option><option value="HARD" ${rules.ai==='HARD'?'selected':''}>Khó (Ưu tiên mạnh)</option></select></div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:4px">
+        <label style="color:#4ade80"><input id="rDisc" type="checkbox" ${rules.allowDiscard!==false?'checked':''}> Cho phép Hủy bài xuống Mộ</label>
+        <label style="color:#38bdf8"><input id="rNoLim" type="checkbox" ${rules.noLimit?'checked':''}> Bỏ giới hạn lượt Pro</label>
+      </div>
+    </div>
+    <button class="btn b-green" style="width:100%" onclick="applyRules()">💾 Áp Dụng Luật Chuyên Nghiệp</button>`;
+  }else if(type==='bgModal'){
+    $('mBox').innerHTML=`<h3>🖼️ Đổi Hình Nền Sân Đấu</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0">
+      <button class="btn" onclick="setBg('radial-gradient(circle,#131e36,#070b14)')">🌌 Phòng Lab Xanh</button>
+      <button class="btn" onclick="setBg('radial-gradient(circle,#3b0764,#090d16)')">☣️ Khu Cách Ly Tím</button>
+      <button class="btn" onclick="setBg('radial-gradient(circle,#064e3b,#040d0a)')">🧬 Buồng Cấy Xanh</button>
+      <button class="btn" onclick="setBg('radial-gradient(circle,#450a0a,#090d16)')">🔥 Cảnh Báo Đỏ</button>
+    </div>
+    <input id="bgUrl" placeholder="Hoặc dán link ảnh nền..." style="width:100%;margin-bottom:6px">
+    <button class="btn b-blue" style="width:100%;margin-bottom:6px" onclick="if($('bgUrl').value)setBg('url('+$('bgUrl').value+') center/cover')">Áp Dụng Link</button>
+    <label class="btn b-green" style="display:block;text-align:center;cursor:pointer">📁 Tải Ảnh Máy Tính<input type="file" accept="image/*" style="display:none" onchange="upBg(this)"></label>`;
+  }else if(type==='saveModal'){
+    $('mBox').innerHTML=`<h3>💾 Sao Lưu / Nhập Dữ Liệu (Đồng Bộ V1 &amp; V4.6)</h3>
+    <textarea id="jBox" style="width:100%;height:110px;color:#38bdf8;margin:8px 0">${JSON.stringify({cards,recs,wins,passives,rules})}</textarea>
+    <div style="display:flex;gap:6px;margin-bottom:6px">
+      <button class="btn b-blue" style="flex:1" onclick="$('jBox').select();document.execCommand('copy');alert('Đã copy!')">📋 Copy</button>
+      <button class="btn b-green" style="flex:1" onclick="impJson()">📥 Nhập Ô Trên</button>
+      <button class="btn b-red" style="flex:1" onclick="if(confirm('Reset mặc định?')){localStorage.clear();loadData();rLib();rRight();rBoard();closeModal();}">🗑️ Reset</button>
+    </div>
+    <div style="display:flex;gap:6px">
+      <button class="btn b-gold" style="flex:1" onclick="dlJson()">⬇️ Xuất .JSON</button>
+      <label class="btn b-purp" style="flex:1;text-align:center;cursor:pointer">⬆️ Nhập .JSON<input type="file" accept=".json" style="display:none" onchange="upJson(this)"></label>
+    </div>`;
+  }
+}
+
+function applyRules(){
+  rules.lp=+$('rLp').value||8000;rules.winLp=Math.max(0,+$('rWinLp').value||0);
+  rules.startHand=+$('rHand').value||5;rules.maxHand=Math.max(0,+$('rMaxHand').value||0);
+  rules.maxDraw=Math.max(1,+$('rMaxDraw').value||1);rules.turnTime=Math.max(0,+$('rTime').value||0);
+  rules.maxSummon=Math.max(1,+$('rMaxSum').value||1);rules.maxFuse=Math.max(1,+$('rMaxFuse').value||1);
+  rules.ai=$('rAi').value;rules.allowDiscard=$('rDisc').checked;rules.noLimit=$('rNoLim').checked;
+  saveData();rBoard();if(mode!=='NONE')startTimer();closeModal();addLog('⚙️ Đã cập nhật luật chơi mới!');
+}
+
+function setBg(v){$('center').style.background=v;localStorage.setItem('kbs45_bg',v);closeModal();}
+function upBg(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=e=>setBg(`url(${e.target.result}) center/cover`);r.readAsDataURL(f);}
+if(localStorage.getItem('kbs45_bg'))$('center').style.background=localStorage.getItem('kbs45_bg');
+
+function viewGy(who){
+  const list=who==='P'?pGy:aiGy;$('mBg').style.display='flex';
+  const rows=list.map((c,i)=>`<div style="background:#090d16;padding:6px;border-radius:4px;display:flex;justify-content:space-between"><span>${i+1}. <b>${c.name}</b> [${c.kind}]</span><span>${c.atk}/${c.def}</span></div>`).join('');
+  $('mBox').innerHTML=`<h3>🪦 Mộ Bài ${who==='P'?'Bạn':'AI'} (${list.length} lá)</h3><div style="margin:10px 0;max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:4px">${rows||'<i>Trống.</i>'}</div><button class="btn" style="width:100%" onclick="closeModal()">Đóng</button>`;
+}
+function viewExtra(who){
+  const ex=cards.filter(c=>c.kind==='LINK'||recs.some(r=>r.res===c.name));$('mBg').style.display='flex';
+  const rows=ex.map((c,i)=>`<div style="background:#090d16;padding:6px;border-radius:4px;display:flex;justify-content:space-between"><span>${i+1}. <b>${c.name}</b> [${c.kind}]</span><span>ĐL: ${c.atk}</span></div>`).join('');
+  $('mBox').innerHTML=`<h3>🔗 Bộ Extra ${who==='P'?'Bạn':'AI'} (${ex.length} thẻ)</h3><div style="margin:10px 0;max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:4px">${rows||'<i>Trống.</i>'}</div><button class="btn" style="width:100%" onclick="closeModal()">Đóng</button>`;
+}
+
+function saveNewRec(editIdx=null){
+  const res=$('rRes').value.trim().toUpperCase(),mMode=$('rMode').value;
+  const mats=['rM1','rM2','rM3','rM4','rM5'].map(id=>$(id).value.trim().toUpperCase()).filter(Boolean);
+  if(!res)return alert('Vui lòng chọn Thẻ kết quả!');
+  if(mMode==='HAND'&&mats.length<2)return alert('Kiểu Theo Tên Bài cần ít nhất 2 nguyên liệu!');
+  const obj={type:$('rType').value,mode:mMode,tag:$('rTag').value.trim()||'Combo',reqSys:$('rReqSys').value,reqCnt:+$('rReqCnt').value||2,reqLv:+$('rReqLv').value||0,herdEff:$('rHerdEff').value,herdVal:+$('rHerdVal').value||0,mats,res};
+  if(editIdx!==null)recs[editIdx]=obj;else recs.push(obj);
+  saveData();switchTab('REC');closeModal();addLog(`🔗 Đã lưu công thức [${res}]!`);
+}
+function saveNewWin(editIdx=null){
+  const n=$('wName').value.trim().toUpperCase(),pieces=['wP1','wP2','wP3','wP4','wP5'].map(id=>$(id).value.trim().toUpperCase()).filter(Boolean);
+  if(!n||pieces.length<2)return alert('Nhập tên và ít nhất 2 mảnh thẻ!');
+  const obj={name:n,zone:$('wZone').value,pieces};
+  if(editIdx!==null)wins[editIdx]=obj;else wins.push(obj);
+  saveData();switchTab('WIN');closeModal();addLog(`🏆 Đã lưu Tổ hợp Win [${n}]!`);
+}
+function impJson(){try{const d=JSON.parse($('jBox').value);if(d.cards)cards=d.cards;if(d.recs)recs=d.recs.map(normRec);if(d.wins)wins=d.wins.map(normWin);if(d.passives)passives=d.passives.map(normPas);if(d.rules)rules={...rules,...d.rules};saveData();rLib();rRight();rBoard();closeModal();}catch(e){alert('JSON lỗi!');}}
+function dlJson(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({cards,recs,wins,passives,rules},null,2)],{type:'application/json'}));a.download='kaiba-bio-v4.6.json';a.click();}
+function upJson(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{$('jBox').value=e.target.result;impJson();};r.readAsText(f);}
+
+rLib();rRight();rBoard();
+</script>
+
+
+<script>
+const GAS_URL = localStorage.getItem('kbs46_gas_url') || '';
+
+function addCloudButtons() {
+  const bar = document.querySelector('header div:last-child');
+  if (!bar) return;
+  bar.insertAdjacentHTML('beforeend', `
+    <button class="btn b-teal" onclick="cloudSave()">☁️ Lưu Cloud</button>
+    <button class="btn b-blue" onclick="cloudLoad()">⬇️ Tải Cloud</button>
+  `);
+}
+
+function getGasUrl() {
+  let url = localStorage.getItem('kbs46_gas_url') || '';
+  if (!url) {
+    url = prompt('Dán link Web App Google Apps Script (.gs):', '');
+    if (url) localStorage.setItem('kbs46_gas_url', url.trim());
+  }
+  return url ? url.trim() : '';
+}
+
+async function cloudSave() {
+  const url = getGasUrl();
+  if (!url) return;
+  const slotKey = prompt('Nhập tên mã lưu (VD: SAVE_1 hoặc để trống mặc định):', 'DEFAULT_SAVE') || 'DEFAULT_SAVE';
+  const fullData = {
+    cards, recs, wins, passives, rules,
+    duelState: { mode, pLp, aiLp, turn, pMon, pSt, aiMon, aiSt, envCard, hand, pGy, aiGy }
+  };
+  addLog('☁️ Đang lưu dữ liệu lên Google Cloud...');
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      body: JSON.stringify({ key: slotKey.trim(), data: fullData })
+    });
+    const out = await res.json();
+    if (out.ok) addLog(`✅ Đã lưu Cloud [${slotKey}] thành công lúc ${out.updatedAt}!`);
+    else alert('Lỗi lưu Cloud: ' + out.error);
+  } catch (e) {
+    alert('Không thể kết nối Google Script! Kiểm tra lại link hoặc quyền Anyone.');
+  }
+}
+
+async function cloudLoad() {
+  const url = getGasUrl();
+  if (!url) return;
+  const slotKey = prompt('Nhập tên mã lưu cần tải:', 'DEFAULT_SAVE') || 'DEFAULT_SAVE';
+  addLog('⬇️ Đang tải dữ liệu từ Google Cloud...');
+  try {
+    const res = await fetch(`${url}?key=${encodeURIComponent(slotKey.trim())}`);
+    const d = await res.json();
+    if (!d || !d.cards) return alert('Không tìm thấy dữ liệu ở mã này!');
+    cards = d.cards;
+    if (d.recs) recs = d.recs.map(normRec);
+    if (d.wins) wins = d.wins.map(normWin);
+    if (d.passives) passives = d.passives.map(normPas);
+    if (d.rules) rules = { ...rules, ...d.rules };
+    if (d.duelState && d.duelState.mode !== 'NONE' && confirm('Phát hiện ván đấu đang chơi dở trên Cloud. Khôi phục ván đấu luôn?')) {
+      const s = d.duelState;
+      mode = s.mode; pLp = s.pLp; aiLp = s.aiLp; turn = s.turn;
+      pMon = s.pMon; pSt = s.pSt; aiMon = s.aiMon; aiSt = s.aiSt;
+      envCard = s.envCard; hand = s.hand; pGy = s.pGy; aiGy = s.aiGy;
+      startTimer();
+    }
+    saveData(); rLib(); rRight(); rHand(); rBoard();
+    addLog(`✅ Đã đồng bộ dữ liệu [${slotKey}] từ Cloud!`);
+  } catch (e) {
+    alert('Lỗi tải dữ liệu từ Google Script!');
+  }
+}
+
+addCloudButtons();
+</script>
+
+</body>
+</html>
